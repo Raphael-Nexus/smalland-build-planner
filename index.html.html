@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263b2d">
+<title>Smalland Build Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#111914;--panel:#1b2820;--panel2:#223329;--line:#385342;--text:#edf4ed;--muted:#a9b9aa;--accent:#a9d47b;--accent2:#d6e9b5;--danger:#e6a19a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263b2d 0,#111914 60%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 18px 50px}
+header{margin-bottom:22px} .eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:8px 0}p{color:var(--muted);margin:8px 0}
+.panel{background:rgba(27,40,32,.94);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+.topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.statbox{background:var(--panel2);padding:14px;border-radius:13px}.statbox span{display:block;color:var(--muted);font-size:.82rem}.statbox strong{font-size:1.65rem}
+.levelrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.levelrow label{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent);margin:15px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button,.actions button,.step button{border:1px solid var(--line);background:#26382c;color:var(--text);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.tabs button.active,.primary{background:var(--accent)!important;color:#172218!important;border-color:var(--accent)!important}
+button:disabled{opacity:.35;cursor:not-allowed}
+.attr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #34483a}
+.attr:last-child{border:0}.attr h3{margin:0;font-size:1rem}.attr small{color:var(--muted)}
+.step{display:flex;align-items:center;gap:10px}.step button{width:38px;height:38px;padding:0;font-size:1.2rem}.value{min-width:30px;text-align:center;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.note{font-size:.86rem;color:var(--muted);background:#17231b;border-left:3px solid var(--accent);padding:12px;border-radius:8px}
+.hidden{display:none!important}
+select,input[type=text]{background:#142018;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px}
+.savedrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #34483a}
+.savedrow:last-child{border:0}.savedrow button{background:#344b39;color:var(--text);border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:25px}
+@media(max-width:600px){main{padding:20px 12px 36px}.topgrid{grid-template-columns:1fr 1fr}.statbox:last-child{grid-column:span 2}.panel{padding:15px}.actions button{flex-basis:40%}}
+</style>
+<script type="text/javascript" nonce="c550e33345c64be1b18b65e7a24" src="//local.adguard.org?ts=1796061804423&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000d98c820eb0443b55f69d1a85%26fn%3Dsmalland_build_planner.html%26cd%3Dattachment%26ts%3D498906%26p%3Dfs%26cid%3D1%26sig%3Db5f182b75d19aceaecc80abb14dbd2b1a379b643e32902d52ee8b1431c1d7dea%26v%3D0&amp;app=firefox.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="c550e33345c64be1b18b65e7a24" src="//local.adguard.org?ts=1796061804423&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script></head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">Planejador de atributos</div>
+ <h1>Smalland Build Planner</h1>
+ <p>Monte, compare e compartilhe sua build de <em>Smalland: Survive the Wilds</em>.</p>
+</header>
+
+<section class="panel">
+ <div class="levelrow"><label for="level">Nível do personagem</label><strong id="levelLabel">Nível 4</strong></div>
+ <input id="level" type="range" min="1" max="100" value="4">
+ <div class="topgrid">
+  <div class="statbox"><span>Pontos disponíveis</span><strong id="available">9</strong></div>
+  <div class="statbox"><span>Pontos distribuídos</span><strong id="spent">0</strong></div>
+  <div class="statbox"><span>Pontos restantes</span><strong id="remaining">9</strong></div>
+ </div>
+</section>
+
+<div class="tabs" role="tablist">
+ <button class="active" data-tab="combat">Atributos</button>
+ <button data-tab="craft">Fabricação</button>
+ <button data-tab="compare">Comparar</button>
+ <button data-tab="saved">Minhas builds</button>
+</div>
+
+<section id="combat" class="panel tabpanel">
+ <h2>Distribuição de atributos</h2>
+ <p>Ajuste os pontos usando os controles + e −. O limite por atributo acompanha o nível selecionado.</p>
+ <div id="attributes"></div>
+ <div class="actions">
+  <button id="reset">Zerar distribuição</button>
+  <button class="primary" id="copy">Copiar build</button>
+ </div>
+ <p class="note" id="status" aria-live="polite">Build inicializada. Você ainda não distribuiu pontos.</p>
+</section>
+
+<section id="craft" class="panel tabpanel hidden">
+ <h2>Inteligência e fabricação</h2>
+ <p>A Inteligência faz parte da calculadora porque influencia os bônus ligados à fabricação.</p>
+ <div class="topgrid">
+  <div class="statbox"><span>Inteligência atual</span><strong id="intNow">0</strong></div>
+  <div class="statbox"><span>Faltam para 80</span><strong id="to80">80</strong></div>
+  <div class="statbox"><span>Faltam para 100</span><strong id="to100">100</strong></div>
+ </div>
+ <p class="note">Os marcos 80 e 100 aparecem como metas de planejamento, não como garantia de uma qualidade específica. Confira os bônus e requisitos exibidos na versão atual do jogo antes de fechar uma build focada em fabricação.</p>
+</section>
+
+<section id="compare" class="panel tabpanel hidden">
+ <h2>Comparar metas de Inteligência</h2>
+ <p>Veja quantos pontos seriam necessários para alcançar cada meta a partir da distribuição atual.</p>
+ <div id="comparison"></div>
+ <p class="note">A comparação é matemática e não reserva pontos automaticamente. Para testar uma meta, volte à aba Atributos e distribua os pontos manualmente.</p>
+</section>
+
+<section id="saved" class="panel tabpanel hidden">
+ <h2>Minhas builds</h2>
+ <p>As builds salvas ficam neste navegador e neste dispositivo.</p>
+ <div class="levelrow" style="margin:14px 0">
+  <input id="buildName" type="text" maxlength="40" placeholder="Nome da build" aria-label="Nome da build" style="flex:1">
+  <button class="primary" id="save">Salvar build</button>
+ </div>
+ <div id="savedList"><p>Nenhuma build salva ainda.</p></div>
+ <div class="actions"><button id="export">Copiar código da build</button><button id="import">Importar código</button></div>
+ <p class="note">Para enviar uma build específica, use “Copiar build” ou “Copiar código da build” e compartilhe o texto com seus amigos. Eles podem importar o código aqui.</p>
+</section>
+
+<footer>Ferramenta independente feita por fãs. Não é afiliada aos desenvolvedores de Smalland.</footer>
+</main>
+<script>
+(() => {
+ const names = [
+  ["strength","Força","Atributo voltado ao dano."],
+  ["constitution","Constituição","Atributo ligado à vida."],
+  ["dexterity","Destreza","Atributo ligado à velocidade."],
+  ["endurance","Resistência","Atributo ligado à stamina."],
+  ["intelligence","Inteligência","Atributo com bônus relacionados à fabricação."]
+ ];
+ const state = {level:4, values:{strength:0,constitution:0,dexterity:0,endurance:0,intelligence:0}};
+ const $ = id => document.getElementById(id);
+ const budget = () => Math.max(0,(state.level-1)*3);
+ const total = () => Object.values(state.values).reduce((a,b)=>a+b,0);
+ const safe = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  $("level").value=state.level; $("levelLabel").textContent=`Nível ${state.level}`;
+  $("available").textContent=budget(); $("spent").textContent=total(); $("remaining").textContent=budget()-total();
+  $("attributes").innerHTML=names.map(([key,label,desc])=>`
+   <div class="attr"><div><h3>${label}</h3><small>${desc}</small></div>
+   <div class="step"><button data-change="-1" data-key="${key}" aria-label="Diminuir ${label}" ${state.values[key]<=0?"disabled":""}>−</button>
+   <span class="value">${state.values[key]}</span>
+   <button data-change="1" data-key="${key}" aria-label="Aumentar ${label}" ${state.values[key]>=state.level||total()>=budget()?"disabled":""}>+</button></div></div>`).join("");
+  const intel=state.values.intelligence;
+  $("intNow").textContent=intel;$("to80").textContent=Math.max(0,80-intel);$("to100").textContent=Math.max(0,100-intel);
+  $("comparison").innerHTML=[80,100].map(goal=>`<div class="savedrow"><span>Meta de Inteligência ${goal}</span><strong>${intel>=goal?"Alcançada":`Faltam ${goal-intel} pontos`}</strong></div>`).join("");
+ }
+ $("level").addEventListener("input",e=>{
+  state.level=+e.target.value;
+  for(const k of Object.keys(state.values)) state.values[k]=Math.min(state.values[k],state.level);
+  while(total()>budget()){const k=Object.keys(state.values).reverse().find(k=>state.values[k]>0);if(!k)break;state.values[k]--;}
+  render();
+ });
+ $("attributes").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-key]");if(!b)return;
+  const key=b.dataset.key, delta=+b.dataset.change;
+  if(delta>0&&total()<budget()&&state.values[key]<state.level)state.values[key]++;
+  if(delta<0&&state.values[key]>0)state.values[key]--;
+  render();
+ });
+ $("reset").onclick=()=>{Object.keys(state.values).forEach(k=>state.values[k]=0);render();$("status").textContent="Distribuição zerada.";};
+ function snapshot(name="Minha build"){return {version:1,name,level:state.level,values:{...state.values}}}
+ function apply(data){
+  if(!data||!data.values)throw Error("Código inválido");
+  state.level=Math.min(100,Math.max(1,Number(data.level)||1));
+  for(const [k] of names)state.values[k]=Math.max(0,Math.min(state.level,Number(data.values[k])||0));
+  while(total()>budget()){const k=Object.keys(state.values).reverse().find(k=>state.values[k]>0);if(!k)break;state.values[k]--;}
+  render();
+ }
+ function encode(data){return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
+ function decode(s){return JSON.parse(decodeURIComponent(escape(atob(s.trim()))))}
+ async function copy(text){try{await navigator.clipboard.writeText(text);$("status").textContent="Copiado! Agora é só enviar para seus amigos.";}catch(e){window.prompt("Copie o texto abaixo:",text);}}
+ $("copy").onclick=()=>copy(`Smalland Build Planner | Nível ${state.level} | `+names.map(([k,n])=>`${n}: ${state.values[k]}`).join(" | "));
+ $("save").onclick=()=>{
+  const arr=JSON.parse(localStorage.getItem("smalland-builds")||"[]");
+  arr.push(snapshot($("buildName").value.trim()||`Build nível ${state.level}`));
+  localStorage.setItem("smalland-builds",JSON.stringify(arr));$("buildName").value="";renderSaved();
+ };
+ function renderSaved(){
+  const arr=JSON.parse(localStorage.getItem("smalland-builds")||"[]");
+  $("savedList").innerHTML=arr.length?arr.map((b,i)=>`<div class="savedrow"><span><strong>${safe(b.name)}</strong><br><small>Nível ${b.level}</small></span><span><button data-load="${i}">Carregar</button> <button data-delete="${i}">Excluir</button></span></div>`).join(""):"<p>Nenhuma build salva ainda.</p>";
+ }
+ $("savedList").addEventListener("click",e=>{
+  const load=e.target.dataset.load,del=e.target.dataset.delete;
+  const arr=JSON.parse(localStorage.getItem("smalland-builds")||"[]");
+  if(load!==undefined){apply(arr[+load]);$("status").textContent=`Build “${arr[+load].name}” carregada.`;document.querySelector('[data-tab="combat"]').click();}
+  if(del!==undefined){arr.splice(+del,1);localStorage.setItem("smalland-builds",JSON.stringify(arr));renderSaved();}
+ });
+ $("export").onclick=()=>copy(encode(snapshot($("buildName").value.trim()||"Build compartilhada")));
+ $("import").onclick=()=>{
+  const code=window.prompt("Cole aqui o código da build:");
+  if(!code)return;
+  try{const data=decode(code);apply(data);$("status").textContent=`Build “${data.name||"Importada"}” importada.`;document.querySelector('[data-tab="combat"]').click();}
+  catch(e){alert("Não consegui ler esse código. Confira se ele foi copiado por completo.");}
+ };
+ document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+  document.querySelectorAll(".tabpanel").forEach(p=>p.classList.toggle("hidden",p.id!==btn.dataset.tab));
+  if(btn.dataset.tab==="saved")renderSaved();
+ }));
+ // Permite abrir uma build compartilhada por meio de #build=CODIGO.
+ const match=location.hash.match(/build=([^&]+)/);
+ if(match){try{apply(decodeURIComponent(match[1]));$("status").textContent="Build carregada pelo link compartilhado.";}catch(e){}}
+ render();renderSaved();
+})();
+</script>
+</body>
+</html>
