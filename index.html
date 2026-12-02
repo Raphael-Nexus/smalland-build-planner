@@ -1,728 +1,779 @@
-
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#263b2d">
-  <title>Smalland Build Planner</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#263b2d" />
+    <title>Smalland Build Planner</title>
+	<link rel="icon" type="image/png" href="favicon.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #111914;
-      --panel: #1b2820;
-      --panel2: #223329;
-      --line: #385342;
-      --text: #edf4ed;
-      --muted: #a9b9aa;
-      --accent: #a9d47b;
-      --accent2: #d6e9b5;
-      --danger: #e6a19a;
-    }
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111914;
+        --panel: #1b2820;
+        --panel2: #223329;
+        --line: #385342;
+        --text: #edf4ed;
+        --muted: #a9b9aa;
+        --accent: #a9d47b;
+        --accent2: #d6e9b5;
+        --danger: #e6a19a;
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at top, #263b2d 0, #111914 60%);
-      color: var(--text);
-      font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
-    }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at top, #263b2d 0, #111914 60%);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
 
-    main {
-      max-width: 1000px;
-      margin: auto;
-      padding: 28px 18px 50px;
-    }
-
-    header {
-      margin-bottom: 22px;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      line-height: 1.05;
-      margin: 8px 0;
-    }
-
-    p {
-      color: var(--muted);
-      margin: 8px 0;
-    }
-
-    .panel {
-      background: rgba(27, 40, 32, .94);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin: 14px 0;
-      box-shadow: 0 12px 35px #0003;
-    }
-
-    .topgrid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .statbox {
-      background: var(--panel2);
-      padding: 14px;
-      border-radius: 13px;
-    }
-
-    .statbox span {
-      display: block;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .statbox strong {
-      font-size: 1.65rem;
-    }
-
-    .levelrow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .levelrow label {
-      font-weight: 700;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      margin: 15px 0;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 16px 0;
-    }
-
-    .tabs button,
-    .actions button,
-    .step button {
-      border: 1px solid var(--line);
-      background: #26382c;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tabs button.active,
-    .primary {
-      background: var(--accent) !important;
-      color: #172218 !important;
-      border-color: var(--accent) !important;
-    }
-
-    button:disabled {
-      opacity: .35;
-      cursor: not-allowed;
-    }
-
-    .attr {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: center;
-      padding: 14px 0;
-      border-bottom: 1px solid #34483a;
-    }
-
-    .attr:last-child {
-      border: 0;
-    }
-
-    .attr h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .attr small {
-      color: var(--muted);
-    }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step button {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      font-size: 1.2rem;
-    }
-
-    .value {
-      min-width: 30px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .actions {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .actions button {
-      flex: 1;
-    }
-
-    .note {
-      font-size: .86rem;
-      color: var(--muted);
-      background: #17231b;
-      border-left: 3px solid var(--accent);
-      padding: 12px;
-      border-radius: 8px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    select,
-    input[type="text"] {
-      background: #142018;
-      color: var(--text);
-      border: 1px solid var(--line);
-      padding: 10px;
-      border-radius: 9px;
-    }
-
-    .savedrow {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #34483a;
-    }
-
-    .savedrow:last-child {
-      border: 0;
-    }
-
-    .savedrow button {
-      background: #344b39;
-      color: var(--text);
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      cursor: pointer;
-    }
-
-    .footer {
-      text-align: center;
-      padding: 25px 15px;
-      margin-top: 35px;
-      border-top: 1px solid rgba(255, 255, 255, .1);
-      color: #aaa;
-      font-size: 13px;
-    }
-
-    .creator {
-      margin: 12px 0;
-      color: #eee;
-      font-size: 14px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 15px;
-    }
-
-    .footer-links a {
-      color: #b8c7a5;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .footer-links a:hover {
-      color: #fff;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 600px) {
       main {
-        padding: 20px 12px 36px;
+        max-width: 1000px;
+        margin: auto;
+        padding: 28px 18px 50px;
       }
 
-      .topgrid {
-        grid-template-columns: 1fr 1fr;
+      header {
+        margin-bottom: 22px;
       }
 
-      .statbox:last-child {
-        grid-column: span 2;
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        line-height: 1.05;
+        margin: 8px 0;
+      }
+
+      p {
+        color: var(--muted);
+        margin: 8px 0;
       }
 
       .panel {
-        padding: 15px;
+        background: rgba(27, 40, 32, 0.94);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        margin: 14px 0;
+        box-shadow: 0 12px 35px #0003;
+      }
+
+      .topgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .statbox {
+        background: var(--panel2);
+        padding: 14px;
+        border-radius: 13px;
+      }
+
+      .statbox span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .statbox strong {
+        font-size: 1.65rem;
+      }
+
+      .levelrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .levelrow label {
+        font-weight: 700;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent);
+        margin: 15px 0;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 16px 0;
+      }
+
+      .tabs button,
+      .actions button,
+      .step button {
+        border: 1px solid var(--line);
+        background: #26382c;
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .tabs button.active,
+      .primary {
+        background: var(--accent) !important;
+        color: #172218 !important;
+        border-color: var(--accent) !important;
+      }
+
+      button:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .attr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid #34483a;
+      }
+
+      .attr:last-child {
+        border: 0;
+      }
+
+      .attr h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .attr small {
+        color: var(--muted);
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .step button {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        font-size: 1.2rem;
+      }
+
+      .value {
+        min-width: 30px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-top: 14px;
       }
 
       .actions button {
-        flex-basis: 40%;
+        flex: 1;
       }
-    }
-  </style>
-</head>
-<body>
-  <main>
 
-    <header>
-      <div class="eyebrow">Planejador de atributos por LetsPlaynerdsTV</div>
-      <h1>Smalland Build Planner</h1>
-      <p>Monte, compare e compartilhe sua build de <em>Smalland: Survive the Wilds</em>.</p>
-    </header>
+      .note {
+        font-size: 0.86rem;
+        color: var(--muted);
+        background: #17231b;
+        border-left: 3px solid var(--accent);
+        padding: 12px;
+        border-radius: 8px;
+      }
 
-    <section class="panel">
-      <div class="levelrow">
-        <label for="level">Nível do personagem</label>
-        <strong id="levelLabel">Nível 0</strong>
+      .hidden {
+        display: none !important;
+      }
+
+      select,
+      input[type="text"] {
+        background: #142018;
+        color: var(--text);
+        border: 1px solid var(--line);
+        padding: 10px;
+        border-radius: 9px;
+      }
+
+      .savedrow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #34483a;
+      }
+
+      .savedrow:last-child {
+        border: 0;
+      }
+
+      .savedrow button {
+        background: #344b39;
+        color: var(--text);
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 25px 15px;
+        margin-top: 35px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        font-size: 13px;
+      }
+
+      .creator {
+        margin: 12px 0;
+        color: #eee;
+        font-size: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 15px;
+      }
+
+      .footer-links a {
+        color: #b8c7a5;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding: 20px 12px 36px;
+        }
+
+        .topgrid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .statbox:last-child {
+          grid-column: span 2;
+        }
+
+        .panel {
+          padding: 15px;
+        }
+
+        .actions button {
+          flex-basis: 40%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">Planejador de atributos por LetsPlaynerdsTV</div>
+        <h1>Smalland Build Planner</h1>
+        <p>
+          Monte, compare e compartilhe sua build de
+          <em>Smalland: Survive the Wilds</em>.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="levelrow">
+          <label for="level">Nível do personagem</label>
+          <strong id="levelLabel">Nível 0</strong>
+        </div>
+
+        <input id="level" type="range" min="0" max="100" value="0" />
+
+        <div class="topgrid">
+          <div class="statbox">
+            <span>Pontos disponíveis</span>
+            <strong id="available">0</strong>
+          </div>
+
+          <div class="statbox">
+            <span>Pontos distribuídos</span>
+            <strong id="spent">0</strong>
+          </div>
+
+          <div class="statbox">
+            <span>Pontos restantes</span>
+            <strong id="remaining">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="active" data-tab="combat">Atributos</button>
+        <button data-tab="craft">Fabricação</button>
+        <button data-tab="compare">Comparar</button>
+        <button data-tab="saved">Minhas builds</button>
       </div>
 
-      <input id="level" type="range" min="0" max="100" value="0">
+      <section id="combat" class="panel tabpanel">
+        <h2>Distribuição de atributos</h2>
+        <p>
+          Ajuste os pontos usando os controles + e −. O limite por atributo
+          acompanha o nível selecionado.
+        </p>
 
-      <div class="topgrid">
-        <div class="statbox">
-          <span>Pontos disponíveis</span>
-          <strong id="available">0</strong>
+        <div id="attributes"></div>
+
+        <div class="actions">
+          <button id="reset">Zerar distribuição</button>
+          <button class="primary" id="copy">Compartilhar build</button>
         </div>
 
-        <div class="statbox">
-          <span>Pontos distribuídos</span>
-          <strong id="spent">0</strong>
+        <p class="note" id="status" aria-live="polite">
+          Build inicializada. Você ainda não distribuiu pontos.
+        </p>
+      </section>
+
+      <section id="craft" class="panel tabpanel hidden">
+        <h2>Inteligência e fabricação</h2>
+        <p>
+          A Inteligência faz parte da calculadora porque influencia os bônus
+          ligados à fabricação.
+        </p>
+
+        <div class="topgrid">
+          <div class="statbox">
+            <span>Inteligência atual</span>
+            <strong id="intNow">0</strong>
+          </div>
+
+          <div class="statbox">
+            <span>Faltam para 80</span>
+            <strong id="to80">80</strong>
+          </div>
+
+          <div class="statbox">
+            <span>Faltam para 100</span>
+            <strong id="to100">100</strong>
+          </div>
         </div>
 
-        <div class="statbox">
-          <span>Pontos restantes</span>
-          <strong id="remaining">0</strong>
+        <p class="note">
+          Os marcos 80 e 100 aparecem como metas de planejamento, não como
+          garantia de uma qualidade específica. Confira os bônus e requisitos
+          exibidos na versão atual do jogo antes de fechar uma build focada em
+          fabricação.
+        </p>
+      </section>
+
+      <section id="compare" class="panel tabpanel hidden">
+        <h2>Comparar metas de Inteligência</h2>
+        <p>
+          Veja quantos pontos seriam necessários para alcançar cada meta a
+          partir da distribuição atual.
+        </p>
+
+        <div id="comparison"></div>
+
+        <p class="note">
+          A comparação é matemática e não reserva pontos automaticamente. Para
+          testar uma meta, volte à aba Atributos e distribua os pontos
+          manualmente.
+        </p>
+      </section>
+
+      <section id="saved" class="panel tabpanel hidden">
+        <h2>Minhas builds</h2>
+        <p>As builds salvas ficam neste navegador e neste dispositivo.</p>
+
+        <div class="levelrow" style="margin: 14px 0">
+          <input
+            id="buildName"
+            type="text"
+            maxlength="40"
+            placeholder="Nome da build"
+            aria-label="Nome da build"
+            style="flex: 1"
+          />
+
+          <button class="primary" id="save">Salvar build</button>
+        </div>
+
+        <div id="savedList">
+          <p>Nenhuma build salva ainda.</p>
+        </div>
+
+        <div class="actions">
+          <button id="export">Copiar código da build</button>
+          <button id="import">Importar código</button>
+        </div>
+
+        <p class="note">
+          Use “Compartilhar build” para gerar um link direto. O código também
+          pode ser copiado e importado manualmente.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Ferramenta independente feita por fãs. Não é afiliada aos
+          desenvolvedores de Smalland.
+        </p>
+
+        <p class="creator">Criado por <strong>Raphael Gonçalves</strong></p>
+
+        <div class="footer-links">
+          <a
+            href="https://linktr.ee/letsplaynerdstv"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Linktree • Let’s Play Nerds TV
+          </a>
+
+          <a
+            href="https://www.instagram.com/raphaelgoncalves.visual/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram • Criador Visual
+          </a>
+
+          <a
+            href="https://www.youtube.com/@LetsPlayNerds"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube • Let’s Play Nerds
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const SITE_URL =
+          "https://raphael-nexus.github.io/smalland-build-planner/";
+
+        const names = [
+          [
+            "strength",
+            "Força",
+            "Atributo voltado ao dano.",
+            "+1% de dano",
+            "%",
+          ],
+          [
+            "constitution",
+            "Constituição",
+            "Atributo ligado à vida.",
+            "+1 de vida",
+            "vida",
+          ],
+          [
+            "dexterity",
+            "Destreza",
+            "Atributo ligado à velocidade.",
+            "+0,5% de velocidade",
+            "%",
+          ],
+          [
+            "endurance",
+            "Resistência",
+            "Atributo ligado à stamina.",
+            "+1 de stamina",
+            "stamina",
+          ],
+          [
+            "intelligence",
+            "Inteligência",
+            "Atributo com bônus relacionados à fabricação.",
+            "Influencia a qualidade dos equipamentos fabricados",
+            "craft",
+          ],
+        ];
+
+        const state = {
+          level: 0,
+          values: {
+            strength: 0,
+            constitution: 0,
+            dexterity: 0,
+            endurance: 0,
+            intelligence: 0,
+          },
+        };
+
+        const $ = (id) => document.getElementById(id);
+
+        // Nível 0 começa sem pontos.
+        // Cada nível acima do primeiro acrescenta 3 pontos.
+        const budget = () => Math.max(0, (state.level - 1) * 3);
+
+        const total = () =>
+          Object.values(state.values).reduce((sum, value) => sum + value, 0);
+
+        const safe = (value) =>
+          String(value).replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[char],
+          );
+
+        function render() {
+          $("level").value = state.level;
+          $("levelLabel").textContent = `Nível ${state.level}`;
+
+          $("available").textContent = budget();
+          $("spent").textContent = total();
+          $("remaining").textContent = budget() - total();
+
+          $("attributes").innerHTML = names
+            .map(([key, label, description, bonus, type]) => {
+              const points = state.values[key];
+
+              let accumulated = "";
+
+              if (type === "%") {
+                const value = key === "dexterity" ? points * 0.5 : points;
+
+                accumulated = `+${value}%`;
+              }
+
+              if (type === "vida") {
+                accumulated = `+${points} de vida`;
+              }
+
+              if (type === "stamina") {
+                accumulated = `+${points} de stamina`;
+              }
+
+              if (type === "craft") {
+                accumulated = "Bônus variável de fabricação";
+              }
+
+              return `
+    <div class="attr">
+      <div>
+        <h3>${label}</h3>
+        <small>${description}</small>
+
+        <div style="margin-top: 5px; color: #a9d47b; font-size: 12px;">
+          ${bonus}
+        </div>
+
+        <div style="margin-top: 3px; color: #edf4ed; font-size: 13px;">
+          Bônus acumulado: <strong>${accumulated}</strong>
         </div>
       </div>
-    </section>
 
-    <div class="tabs" role="tablist">
-      <button class="active" data-tab="combat">Atributos</button>
-      <button data-tab="craft">Fabricação</button>
-      <button data-tab="compare">Comparar</button>
-      <button data-tab="saved">Minhas builds</button>
+      <div class="step">
+        <button
+          data-change="-1"
+          data-key="${key}"
+          aria-label="Diminuir ${label}"
+          ${points <= 0 ? "disabled" : ""}
+        >−</button>
+
+        <span class="value">${points}</span>
+
+        <button
+          data-change="1"
+          data-key="${key}"
+          aria-label="Aumentar ${label}"
+          ${points >= state.level || total() >= budget() ? "disabled" : ""}
+        >+</button>
+      </div>
     </div>
-
-    <section id="combat" class="panel tabpanel">
-      <h2>Distribuição de atributos</h2>
-      <p>Ajuste os pontos usando os controles + e −. O limite por atributo acompanha o nível selecionado.</p>
-
-      <div id="attributes"></div>
-
-      <div class="actions">
-        <button id="reset">Zerar distribuição</button>
-        <button class="primary" id="copy">Compartilhar build</button>
-      </div>
-
-      <p class="note" id="status" aria-live="polite">
-        Build inicializada. Você ainda não distribuiu pontos.
-      </p>
-    </section>
-
-    <section id="craft" class="panel tabpanel hidden">
-      <h2>Inteligência e fabricação</h2>
-      <p>A Inteligência faz parte da calculadora porque influencia os bônus ligados à fabricação.</p>
-
-      <div class="topgrid">
-        <div class="statbox">
-          <span>Inteligência atual</span>
-          <strong id="intNow">0</strong>
-        </div>
-
-        <div class="statbox">
-          <span>Faltam para 80</span>
-          <strong id="to80">80</strong>
-        </div>
-
-        <div class="statbox">
-          <span>Faltam para 100</span>
-          <strong id="to100">100</strong>
-        </div>
-      </div>
-
-      <p class="note">
-        Os marcos 80 e 100 aparecem como metas de planejamento,
-        não como garantia de uma qualidade específica. Confira os
-        bônus e requisitos exibidos na versão atual do jogo antes
-        de fechar uma build focada em fabricação.
-      </p>
-    </section>
-
-    <section id="compare" class="panel tabpanel hidden">
-      <h2>Comparar metas de Inteligência</h2>
-      <p>Veja quantos pontos seriam necessários para alcançar cada meta a partir da distribuição atual.</p>
-
-      <div id="comparison"></div>
-
-      <p class="note">
-        A comparação é matemática e não reserva pontos automaticamente.
-        Para testar uma meta, volte à aba Atributos e distribua os pontos manualmente.
-      </p>
-    </section>
-
-    <section id="saved" class="panel tabpanel hidden">
-      <h2>Minhas builds</h2>
-      <p>As builds salvas ficam neste navegador e neste dispositivo.</p>
-
-      <div class="levelrow" style="margin: 14px 0">
-        <input
-          id="buildName"
-          type="text"
-          maxlength="40"
-          placeholder="Nome da build"
-          aria-label="Nome da build"
-          style="flex: 1"
-        >
-
-        <button class="primary" id="save">Salvar build</button>
-      </div>
-
-      <div id="savedList">
-        <p>Nenhuma build salva ainda.</p>
-      </div>
-
-      <div class="actions">
-        <button id="export">Copiar código da build</button>
-        <button id="import">Importar código</button>
-      </div>
-
-      <p class="note">
-        Use “Compartilhar build” para gerar um link direto.
-        O código também pode ser copiado e importado manualmente.
-      </p>
-    </section>
-
-    <footer class="footer">
-      <p>
-        Ferramenta independente feita por fãs.
-        Não é afiliada aos desenvolvedores de Smalland.
-      </p>
-
-      <p class="creator">
-        Criado por <strong>Raphael Gonçalves</strong>
-      </p>
-
-      <div class="footer-links">
-        <a
-          href="https://linktr.ee/letsplaynerdstv"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Linktree • Let’s Play Nerds TV
-        </a>
-
-        <a
-          href="https://www.instagram.com/raphaelgoncalves.visual/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Instagram • Criador Visual
-        </a>
-
-        <a
-          href="https://www.youtube.com/@LetsPlayNerds"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          YouTube • Let’s Play Nerds
-        </a>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    (() => {
-      const SITE_URL = "https://raphael-nexus.github.io/smalland-build-planner/";
-
-      const names = [
-        ["strength", "Força", "Atributo voltado ao dano."],
-        ["constitution", "Constituição", "Atributo ligado à vida."],
-        ["dexterity", "Destreza", "Atributo ligado à velocidade."],
-        ["endurance", "Resistência", "Atributo ligado à stamina."],
-        ["intelligence", "Inteligência", "Atributo com bônus relacionados à fabricação."]
-      ];
-
-      const state = {
-        level: 0,
-        values: {
-          strength: 0,
-          constitution: 0,
-          dexterity: 0,
-          endurance: 0,
-          intelligence: 0
-        }
-      };
-
-      const $ = id => document.getElementById(id);
-
-      // Nível 0 começa sem pontos.
-      // Cada nível acima do primeiro acrescenta 3 pontos.
-      const budget = () => Math.max(0, (state.level - 1) * 3);
-
-      const total = () =>
-        Object.values(state.values).reduce((sum, value) => sum + value, 0);
-
-      const safe = value =>
-        String(value).replace(/[&<>"']/g, char => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[char]));
-
-      function render() {
-        $("level").value = state.level;
-        $("levelLabel").textContent = `Nível ${state.level}`;
-
-        $("available").textContent = budget();
-        $("spent").textContent = total();
-        $("remaining").textContent = budget() - total();
-
-        $("attributes").innerHTML = names.map(([key, label, description]) => `
-          <div class="attr">
-            <div>
-              <h3>${label}</h3>
-              <small>${description}</small>
-            </div>
-
-            <div class="step">
-              <button
-                data-change="-1"
-                data-key="${key}"
-                aria-label="Diminuir ${label}"
-                ${state.values[key] <= 0 ? "disabled" : ""}
-              >−</button>
-
-              <span class="value">${state.values[key]}</span>
-
-              <button
-                data-change="1"
-                data-key="${key}"
-                aria-label="Aumentar ${label}"
-                ${state.values[key] >= state.level || total() >= budget() ? "disabled" : ""}
-              >+</button>
-            </div>
-          </div>
-        `).join("");
-
-        const intelligence = state.values.intelligence;
-
-        $("intNow").textContent = intelligence;
-        $("to80").textContent = Math.max(0, 80 - intelligence);
-        $("to100").textContent = Math.max(0, 100 - intelligence);
-
-        $("comparison").innerHTML = [80, 100].map(goal => `
-          <div class="savedrow">
-            <span>Meta de Inteligência ${goal}</span>
-            <strong>
-              ${intelligence >= goal
-                ? "Alcançada"
-                : `Faltam ${goal - intelligence} pontos`}
-            </strong>
-          </div>
-        `).join("");
-      }
-
-      $("level").addEventListener("input", event => {
-        state.level = Number(event.target.value);
-
-        for (const key of Object.keys(state.values)) {
-          state.values[key] = Math.min(state.values[key], state.level);
+  `;
+            })
+            .join("");
         }
 
-        while (total() > budget()) {
-          const key = Object.keys(state.values)
-            .reverse()
-            .find(item => state.values[item] > 0);
+        $("level").addEventListener("input", (event) => {
+          state.level = Number(event.target.value);
 
-          if (!key) break;
+          for (const key of Object.keys(state.values)) {
+            state.values[key] = Math.min(state.values[key], state.level);
+          }
 
-          state.values[key]--;
-        }
+          while (total() > budget()) {
+            const key = Object.keys(state.values)
+              .reverse()
+              .find((item) => state.values[item] > 0);
 
-        render();
-      });
+            if (!key) break;
 
-      $("attributes").addEventListener("click", event => {
-        const button = event.target.closest("button[data-key]");
+            state.values[key]--;
+          }
 
-        if (!button) return;
-
-        const key = button.dataset.key;
-        const change = Number(button.dataset.change);
-
-        if (
-          change > 0 &&
-          total() < budget() &&
-          state.values[key] < state.level
-        ) {
-          state.values[key]++;
-        }
-
-        if (change < 0 && state.values[key] > 0) {
-          state.values[key]--;
-        }
-
-        render();
-      });
-
-      $("reset").onclick = () => {
-        Object.keys(state.values).forEach(key => {
-          state.values[key] = 0;
+          render();
         });
 
-        render();
-        $("status").textContent = "Distribuição zerada.";
-      };
+        $("attributes").addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-key]");
 
-      function snapshot(name = "Minha build") {
-        return {
-          version: 1,
-          name,
-          level: state.level,
-          values: { ...state.values }
+          if (!button) return;
+
+          const key = button.dataset.key;
+          const change = Number(button.dataset.change);
+
+          if (
+            change > 0 &&
+            total() < budget() &&
+            state.values[key] < state.level
+          ) {
+            state.values[key]++;
+          }
+
+          if (change < 0 && state.values[key] > 0) {
+            state.values[key]--;
+          }
+
+          render();
+        });
+
+        $("reset").onclick = () => {
+          Object.keys(state.values).forEach((key) => {
+            state.values[key] = 0;
+          });
+
+          render();
+          $("status").textContent = "Distribuição zerada.";
         };
-      }
 
-      function apply(data) {
-        if (!data || !data.values) {
-          throw new Error("Código inválido");
+        function snapshot(name = "Minha build") {
+          return {
+            version: 1,
+            name,
+            level: state.level,
+            values: { ...state.values },
+          };
         }
 
-        state.level = Math.min(
-          100,
-          Math.max(0, Number(data.level) || 0)
-        );
+        function apply(data) {
+          if (!data || !data.values) {
+            throw new Error("Código inválido");
+          }
 
-        for (const [key] of names) {
-          state.values[key] = Math.max(
-            0,
-            Math.min(state.level, Number(data.values[key]) || 0)
+          state.level = Math.min(100, Math.max(0, Number(data.level) || 0));
+
+          for (const [key] of names) {
+            state.values[key] = Math.max(
+              0,
+              Math.min(state.level, Number(data.values[key]) || 0),
+            );
+          }
+
+          while (total() > budget()) {
+            const key = Object.keys(state.values)
+              .reverse()
+              .find((item) => state.values[item] > 0);
+
+            if (!key) break;
+
+            state.values[key]--;
+          }
+
+          render();
+        }
+
+        function encode(data) {
+          return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        }
+
+        function decode(code) {
+          return JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        }
+
+        async function copy(text) {
+          try {
+            await navigator.clipboard.writeText(text);
+
+            $("status").textContent =
+              "Link copiado! Agora é só enviar para seus amigos.";
+          } catch (error) {
+            window.prompt("Copie o conteúdo abaixo:", text);
+          }
+        }
+
+        // Gera um link direto para compartilhar a build.
+        $("copy").onclick = () => {
+          const name =
+            $("buildName").value.trim() || `Build nível ${state.level}`;
+
+          const code = encode(snapshot(name));
+
+          const url = `${SITE_URL}#build=${encodeURIComponent(code)}`;
+
+          copy(url);
+        };
+
+        // Salva a build no navegador.
+        $("save").onclick = () => {
+          const builds = JSON.parse(
+            localStorage.getItem("smalland-builds") || "[]",
           );
-        }
 
-        while (total() > budget()) {
-          const key = Object.keys(state.values)
-            .reverse()
-            .find(item => state.values[item] > 0);
+          const name =
+            $("buildName").value.trim() || `Build nível ${state.level}`;
 
-          if (!key) break;
+          builds.push(snapshot(name));
 
-          state.values[key]--;
-        }
+          localStorage.setItem("smalland-builds", JSON.stringify(builds));
 
-        render();
-      }
+          $("buildName").value = "";
 
-      function encode(data) {
-        return btoa(
-          unescape(
-            encodeURIComponent(JSON.stringify(data))
-          )
-        );
-      }
+          renderSaved();
 
-      function decode(code) {
-        return JSON.parse(
-          decodeURIComponent(
-            escape(atob(code.trim()))
-          )
-        );
-      }
+          $("status").textContent = "Build salva neste navegador.";
+        };
 
-      async function copy(text) {
-        try {
-          await navigator.clipboard.writeText(text);
+        function renderSaved() {
+          const builds = JSON.parse(
+            localStorage.getItem("smalland-builds") || "[]",
+          );
 
-          $("status").textContent =
-            "Link copiado! Agora é só enviar para seus amigos.";
-        } catch (error) {
-          window.prompt("Copie o conteúdo abaixo:", text);
-        }
-      }
-
-      // Gera um link direto para compartilhar a build.
-      $("copy").onclick = () => {
-        const name =
-          $("buildName").value.trim() ||
-          `Build nível ${state.level}`;
-
-        const code = encode(snapshot(name));
-
-        const url =
-          `${SITE_URL}#build=${encodeURIComponent(code)}`;
-
-        copy(url);
-      };
-
-      // Salva a build no navegador.
-      $("save").onclick = () => {
-        const builds = JSON.parse(
-          localStorage.getItem("smalland-builds") || "[]"
-        );
-
-        const name =
-          $("buildName").value.trim() ||
-          `Build nível ${state.level}`;
-
-        builds.push(snapshot(name));
-
-        localStorage.setItem(
-          "smalland-builds",
-          JSON.stringify(builds)
-        );
-
-        $("buildName").value = "";
-
-        renderSaved();
-
-        $("status").textContent =
-          "Build salva neste navegador.";
-      };
-
-      function renderSaved() {
-        const builds = JSON.parse(
-          localStorage.getItem("smalland-builds") || "[]"
-        );
-
-        $("savedList").innerHTML = builds.length
-          ? builds.map((build, index) => `
+          $("savedList").innerHTML = builds.length
+            ? builds
+                .map(
+                  (build, index) => `
               <div class="savedrow">
                 <span>
                   <strong>${safe(build.name)}</strong><br>
@@ -734,125 +785,108 @@
                   <button data-delete="${index}">Excluir</button>
                 </span>
               </div>
-            `).join("")
-          : "<p>Nenhuma build salva ainda.</p>";
-      }
-
-      $("savedList").addEventListener("click", event => {
-        const loadIndex = event.target.dataset.load;
-        const deleteIndex = event.target.dataset.delete;
-
-        const builds = JSON.parse(
-          localStorage.getItem("smalland-builds") || "[]"
-        );
-
-        if (loadIndex !== undefined) {
-          const build = builds[Number(loadIndex)];
-
-          apply(build);
-
-          $("status").textContent =
-            `Build “${build.name}” carregada.`;
-
-          document
-            .querySelector('[data-tab="combat"]')
-            .click();
+            `,
+                )
+                .join("")
+            : "<p>Nenhuma build salva ainda.</p>";
         }
 
-        if (deleteIndex !== undefined) {
-          builds.splice(Number(deleteIndex), 1);
+        $("savedList").addEventListener("click", (event) => {
+          const loadIndex = event.target.dataset.load;
+          const deleteIndex = event.target.dataset.delete;
 
-          localStorage.setItem(
-            "smalland-builds",
-            JSON.stringify(builds)
+          const builds = JSON.parse(
+            localStorage.getItem("smalland-builds") || "[]",
           );
 
-          renderSaved();
-        }
-      });
+          if (loadIndex !== undefined) {
+            const build = builds[Number(loadIndex)];
 
-      // Copia o código da build para importação manual.
-      $("export").onclick = () => {
-        const name =
-          $("buildName").value.trim() ||
-          `Build nível ${state.level}`;
+            apply(build);
 
-        copy(encode(snapshot(name)));
-      };
+            $("status").textContent = `Build “${build.name}” carregada.`;
 
-      // Importa uma build usando seu código.
-      $("import").onclick = () => {
-        const code = window.prompt(
-          "Cole aqui o código da build:"
-        );
+            document.querySelector('[data-tab="combat"]').click();
+          }
 
-        if (!code) return;
+          if (deleteIndex !== undefined) {
+            builds.splice(Number(deleteIndex), 1);
 
-        try {
-          const data = decode(code);
+            localStorage.setItem("smalland-builds", JSON.stringify(builds));
 
-          apply(data);
-
-          $("status").textContent =
-            `Build “${data.name || "Importada"}” importada.`;
-
-          document
-            .querySelector('[data-tab="combat"]')
-            .click();
-
-        } catch (error) {
-          alert(
-            "Não consegui ler esse código. Confira se ele foi copiado por completo."
-          );
-        }
-      };
-
-      // Alternância entre as abas.
-      document.querySelectorAll("[data-tab]").forEach(button => {
-        button.addEventListener("click", () => {
-          document.querySelectorAll("[data-tab]").forEach(tab => {
-            tab.classList.toggle("active", tab === button);
-          });
-
-          document.querySelectorAll(".tabpanel").forEach(panel => {
-            panel.classList.toggle(
-              "hidden",
-              panel.id !== button.dataset.tab
-            );
-          });
-
-          if (button.dataset.tab === "saved") {
             renderSaved();
           }
         });
-      });
 
-      // Carrega automaticamente uma build recebida por link.
-      const match = location.hash.match(
-        /(?:^|[#&])build=([^&]+)/
-      );
+        // Copia o código da build para importação manual.
+        $("export").onclick = () => {
+          const name =
+            $("buildName").value.trim() || `Build nível ${state.level}`;
 
-      if (match) {
-        try {
-          const sharedCode = decodeURIComponent(match[1]);
-          const sharedBuild = decode(sharedCode);
+          copy(encode(snapshot(name)));
+        };
 
-          apply(sharedBuild);
+        // Importa uma build usando seu código.
+        $("import").onclick = () => {
+          const code = window.prompt("Cole aqui o código da build:");
 
-          $("status").textContent =
-            `Build “${sharedBuild.name || "Compartilhada"}” carregada pelo link.`;
+          if (!code) return;
 
-        } catch (error) {
-          $("status").textContent =
-            "Não foi possível carregar a build deste link.";
+          try {
+            const data = decode(code);
+
+            apply(data);
+
+            $("status").textContent =
+              `Build “${data.name || "Importada"}” importada.`;
+
+            document.querySelector('[data-tab="combat"]').click();
+          } catch (error) {
+            alert(
+              "Não consegui ler esse código. Confira se ele foi copiado por completo.",
+            );
+          }
+        };
+
+        // Alternância entre as abas.
+        document.querySelectorAll("[data-tab]").forEach((button) => {
+          button.addEventListener("click", () => {
+            document.querySelectorAll("[data-tab]").forEach((tab) => {
+              tab.classList.toggle("active", tab === button);
+            });
+
+            document.querySelectorAll(".tabpanel").forEach((panel) => {
+              panel.classList.toggle("hidden", panel.id !== button.dataset.tab);
+            });
+
+            if (button.dataset.tab === "saved") {
+              renderSaved();
+            }
+          });
+        });
+
+        // Carrega automaticamente uma build recebida por link.
+        const match = location.hash.match(/(?:^|[#&])build=([^&]+)/);
+
+        if (match) {
+          try {
+            const sharedCode = decodeURIComponent(match[1]);
+            const sharedBuild = decode(sharedCode);
+
+            apply(sharedBuild);
+
+            $("status").textContent =
+              `Build “${sharedBuild.name || "Compartilhada"}” carregada pelo link.`;
+          } catch (error) {
+            $("status").textContent =
+              "Não foi possível carregar a build deste link.";
+          }
         }
-      }
 
-      // Inicialização da calculadora.
-      render();
-      renderSaved();
-
-    })();
-  </script>
-</body>
+        // Inicialização da calculadora.
+        render();
+        renderSaved();
+      })();
+    </script>
+  </body>
 </html>
