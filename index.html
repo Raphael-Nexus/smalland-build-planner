@@ -1,14 +1,13 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#263b2d" />
-    <title>Smalland Build Planner</title>
-	<script type="text/javascript" nonce="dd64a3c519ae4082937503545fb" src="//local.adguard.org?ts=1798055790136&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000005934920e9b80ac0261c3d714%26fn%3Dindex-atualizado.html%26cd%3Dattachment%26ts%3D499461%26p%3Dfs%26cid%3D1%26sig%3D0f464cba19b725e46e18020176b0e806e01af0e25d67ca55db6a8fe18049d123%26v%3D0&amp;app=firefox.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="dd64a3c519ae4082937503545fb" src="//local.adguard.org?ts=1798055790136&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;ust=Y2hhdGdwdC5jb20AEp8CkXGVlfiBy2ux9BBAoz8fA77jkjqpWnXDIW9G2hE.ZmhwpT2DsDiEJ4bMuHC8lQ&amp;type=user-script"></script><link rel="icon" type="image/png" href="favicon.png">
-	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!DOCTYPE html>
 
-    <style>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#263b2d" name="theme-color"/>
+<title>Smalland Build Planner</title><link href="favicon.png" rel="icon" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<style>
       :root {
         color-scheme: dark;
         --bg: #111914;
@@ -306,6 +305,139 @@
         text-decoration: underline;
       }
 
+
+      .wing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .wing-card {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 14px;
+      }
+
+      .wing-card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .wing-card p {
+        font-size: 0.9rem;
+      }
+
+      .wing-card strong {
+        color: var(--accent2);
+      }
+
+      .wing-card a,
+      .wing-note a {
+        color: var(--accent2);
+      }
+
+
+      .armor-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+      }
+
+      .armor-filters button {
+        border: 1px solid var(--line);
+        background: #26382c;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .armor-filters button.active {
+        background: var(--accent);
+        color: #172218;
+        border-color: var(--accent);
+      }
+
+      .armor-category-title {
+        margin: 24px 0 8px;
+        font-size: 1.15rem;
+      }
+
+      .armor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .armor-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+        padding: 14px;
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+
+      .armor-image-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 145px;
+        overflow: hidden;
+        background: #17231b;
+        border: 1px solid #34483a;
+        border-radius: 10px;
+      }
+
+      .armor-image {
+        display: block;
+        width: 100%;
+        height: 145px;
+        object-fit: contain;
+      }
+
+      .armor-image-fallback {
+        padding: 24px 12px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.85rem;
+      }
+
+      .armor-card h4 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .armor-card p {
+        margin: 0;
+        font-size: 0.88rem;
+      }
+
+      .armor-pieces {
+        padding-left: 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .armor-card a {
+        color: var(--accent2);
+        font-weight: 700;
+        margin-top: auto;
+      }
+
+      .armor-card[hidden],
+      .armor-category[hidden] {
+        display: none !important;
+      }
+
       @media (max-width: 600px) {
         main {
           padding: 20px 12px 36px;
@@ -327,200 +459,292 @@
           flex-basis: 40%;
         }
       }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <div class="eyebrow">Planejador de atributos por LetsPlaynerdsTV</div>
-        <h1>Smalland Build Planner</h1>
-        <p>
+    
+      .intelligence-panel { margin-top: 18px; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: rgba(23,35,27,.75); }
+      .intelligence-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+      .intelligence-heading h3 { margin:0; font-size:1rem; }
+      .intelligence-heading span { color:var(--muted); font-size:.78rem; }
+      .intelligence-panel p { font-size:.88rem; }
+      .intelligence-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .armor-piece-list { display:grid; gap:7px; }
+      .piece-detail { border:1px solid #405744; background:#17231b; border-radius:9px; padding:9px 11px; }
+      .piece-detail summary { cursor:pointer; font-weight:700; color:var(--accent2); }
+      .piece-detail-body { padding:7px 0 0; color:var(--muted); font-size:.86rem; }
+      .piece-detail-body ul,.armor-totals ul { margin:0; padding-left:20px; }
+      .armor-extra { margin:10px 0 0 !important; color:var(--accent2) !important; }
+      .armor-totals { margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:10px; background:#17231b; font-size:.88rem; }
+      .armor-totals strong { color:var(--accent2); }
+      .armor-totals ul { margin-top:6px; color:var(--muted); }
+      .weapon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:12px; }
+      .weapon-card { display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid var(--line); background:var(--panel2); border-radius:13px; }
+      .weapon-card[hidden] { display:none !important; }
+      .weapon-card h3 { margin:0; font-size:1rem; }
+      .weapon-card p { margin:0; font-size:.86rem; }
+      .weapon-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; }
+      .weapon-card a { color:var(--accent2); font-weight:700; margin-top:auto; }
+      .weapon-kind { color:var(--accent); font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+      @media(max-width:600px){ .intelligence-grid{grid-template-columns:1fr 1fr;} .weapon-grid{grid-template-columns:1fr;} }
+
+      /* Cartões de armadura: resumo visível e detalhes em uma única expansão */
+      .armor-card { display:block; padding:0; overflow:hidden; }
+      .armor-card-summary { display:flex; flex-direction:column; gap:7px; cursor:pointer; list-style:none; padding:14px; }
+      .armor-card-summary::-webkit-details-marker { display:none; }
+      .armor-card-summary::after { content:"＋ Ver peças e atributos"; color:var(--accent2); font-size:.82rem; font-weight:700; }
+      .armor-card[open] > .armor-card-summary::after { content:"− Recolher conjunto"; }
+      .armor-card-title { font-size:1rem; font-weight:800; }
+      .armor-card-description { color:var(--muted); font-size:.86rem; }
+      .armor-card-summary .armor-totals { margin-top:2px; }
+      .armor-card-body { display:flex; flex-direction:column; gap:10px; padding:0 14px 14px; }
+      .armor-card-body h5 { margin:2px 0 0; font-size:.9rem; }
+      .armor-piece-list { display:grid; gap:8px; }
+      .piece-detail { padding:10px 12px; }
+      .piece-name { color:var(--accent2); }
+      .armor-card-body a { color:var(--accent2); font-weight:700; margin-top:4px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Planejador de atributos por LetsPlaynerdsTV</div>
+<h1>Smalland Build Planner</h1>
+<p>
           Monte, compare e compartilhe sua build de
           <em>Smalland: Survive the Wilds</em>.
         </p>
-      </header>
-
-      <section class="panel">
-        <div class="levelrow">
-          <label for="level">Nível do personagem</label>
-          <strong id="levelLabel">Nível 0</strong>
-        </div>
-
-        <div class="level-controls">
-          <input id="level" type="range" min="0" max="100" value="0" />
-          <input
-            id="levelNumber"
-            class="number-input"
-            type="number"
-            min="0"
-            max="100"
-            step="1"
-            value="0"
-            aria-label="Digitar nível do personagem"
-          />
-        </div>
-
-        <div class="topgrid">
-          <div class="statbox">
-            <span>Pontos disponíveis</span>
-            <strong id="available">0</strong>
-          </div>
-
-          <div class="statbox">
-            <span>Pontos distribuídos</span>
-            <strong id="spent">0</strong>
-          </div>
-
-          <div class="statbox">
-            <span>Pontos restantes</span>
-            <strong id="remaining">0</strong>
-          </div>
-        </div>
-      </section>
-
-      <div class="tabs" role="tablist">
-        <button class="active" data-tab="combat">Atributos</button>
-        <button data-tab="craft">Fabricação</button>
-        <button data-tab="compare">Comparar</button>
-        <button data-tab="saved">Minhas builds</button>
-      </div>
-
-      <section id="combat" class="panel tabpanel">
-        <h2>Distribuição de atributos</h2>
-        <p>
+</header>
+<section class="panel">
+<div class="levelrow">
+<label for="level">Nível do personagem</label>
+<strong id="levelLabel">Nível 0</strong>
+</div>
+<div class="level-controls">
+<input id="level" max="100" min="0" type="range" value="0"/>
+<input aria-label="Digitar nível do personagem" class="number-input" id="levelNumber" max="100" min="0" step="1" type="number" value="0"/>
+</div>
+<div class="topgrid">
+<div class="statbox">
+<span>Pontos disponíveis</span>
+<strong id="available">0</strong>
+</div>
+<div class="statbox">
+<span>Pontos distribuídos</span>
+<strong id="spent">0</strong>
+</div>
+<div class="statbox">
+<span>Pontos restantes</span>
+<strong id="remaining">0</strong>
+</div>
+</div>
+</section>
+<div class="tabs" role="tablist">
+<button class="active" data-tab="combat">Atributos</button>
+<button data-tab="saved">Minhas builds</button>
+<button data-tab="wings">Asas de planar</button>
+<button data-tab="armor">Armaduras</button>
+<button data-tab="weapons">Armas</button></div>
+<section class="panel tabpanel" id="combat">
+<h2>Distribuição de atributos</h2>
+<p>
           Ajuste os pontos usando os controles + e −. O limite por atributo
           acompanha o nível selecionado.
         </p>
-
-        <div id="attributes"></div>
-
-        <div class="actions">
-          <button id="reset">Zerar distribuição</button>
-          <button class="primary" id="copy">Compartilhar build</button>
-        </div>
-
-        <p class="note" id="status" aria-live="polite">
+<div id="attributes"></div><div class="intelligence-panel">
+<div class="intelligence-heading"><h3>Inteligência e fabricação</h3><span>Informações de apoio</span></div>
+<p>A Inteligência continua fazendo parte da distribuição. Estes marcos são referências de planejamento, não garantias de qualidade específica.</p>
+<div class="topgrid intelligence-grid">
+<div class="statbox"><span>Inteligência atual</span><strong id="intNow">0</strong></div>
+<div class="statbox"><span>Faltam para 80</span><strong id="to80">80</strong></div>
+<div class="statbox"><span>Faltam para 100</span><strong id="to100">100</strong></div>
+</div>
+</div>
+<div class="actions">
+<button id="reset">Zerar distribuição</button>
+<button class="primary" id="copy">Compartilhar build</button>
+</div>
+<p aria-live="polite" class="note" id="status">
           Build inicializada. Você ainda não distribuiu pontos.
         </p>
-      </section>
-
-      <section id="craft" class="panel tabpanel hidden">
-        <h2>Inteligência e fabricação</h2>
-        <p>
-          A Inteligência faz parte da calculadora porque influencia os bônus
-          ligados à fabricação.
-        </p>
-
-        <div class="topgrid">
-          <div class="statbox">
-            <span>Inteligência atual</span>
-            <strong id="intNow">0</strong>
-          </div>
-
-          <div class="statbox">
-            <span>Faltam para 80</span>
-            <strong id="to80">80</strong>
-          </div>
-
-          <div class="statbox">
-            <span>Faltam para 100</span>
-            <strong id="to100">100</strong>
-          </div>
-        </div>
-
-        <p class="note">
-          Os marcos 80 e 100 aparecem como metas de planejamento, não como
-          garantia de uma qualidade específica. Confira os bônus e requisitos
-          exibidos na versão atual do jogo antes de fechar uma build focada em
-          fabricação.
-        </p>
-      </section>
-
-      <section id="compare" class="panel tabpanel hidden">
-        <h2>Comparar metas de Inteligência</h2>
-        <p>
-          Veja quantos pontos seriam necessários para alcançar cada meta a
-          partir da distribuição atual.
-        </p>
-
-        <div id="comparison"></div>
-
-        <p class="note">
-          A comparação é matemática e não reserva pontos automaticamente. Para
-          testar uma meta, volte à aba Atributos e distribua os pontos
-          manualmente.
-        </p>
-      </section>
-
-      <section id="saved" class="panel tabpanel hidden">
-        <h2>Minhas builds</h2>
-        <p>As builds salvas ficam neste navegador e neste dispositivo.</p>
-
-        <div class="levelrow" style="margin: 14px 0">
-          <input
-            id="buildName"
-            type="text"
-            maxlength="40"
-            placeholder="Nome da build"
-            aria-label="Nome da build"
-            style="flex: 1"
-          />
-
-          <button class="primary" id="save">Salvar build</button>
-        </div>
-
-        <div id="savedList">
-          <p>Nenhuma build salva ainda.</p>
-        </div>
-
-        <div class="actions">
-          <button id="export">Copiar código da build</button>
-          <button id="import">Importar código</button>
-        </div>
-
-        <p class="note">
+</section>
+<section class="panel tabpanel hidden" id="saved">
+<h2>Minhas builds</h2>
+<p>As builds salvas ficam neste navegador e neste dispositivo.</p>
+<div class="levelrow" style="margin: 14px 0">
+<input aria-label="Nome da build" id="buildName" maxlength="40" placeholder="Nome da build" style="flex: 1" type="text"/>
+<button class="primary" id="save">Salvar build</button>
+</div>
+<div id="savedList">
+<p>Nenhuma build salva ainda.</p>
+</div>
+<div class="actions">
+<button id="export">Copiar código da build</button>
+<button id="import">Importar código</button>
+</div>
+<p class="note">
           Use “Compartilhar build” para gerar um link direto. O código também
           pode ser copiado e importado manualmente.
         </p>
-      </section>
-
-      <footer class="footer">
-        <p>
+</section>
+<section class="panel tabpanel hidden" id="wings">
+<h2>Asas de planar</h2>
+<p>
+          Consulte os modelos de asas, suas habilidades e formas de obtenção.
+          Esta seção é informativa e não altera os atributos da sua build.
+        </p>
+<div class="wing-grid">
+<article class="wing-card">
+<h3>Simple Gliding Wings</h3>
+<p><strong>Habilidade:</strong> Planar.</p>
+<p><strong>Durabilidade:</strong> 1.015.</p>
+<p><strong>Obtenção:</strong> Bancada de trabalho, após desbloquear com Drustana.</p>
+<p><strong>Materiais:</strong> 10 Asas de inseto e 12 Quitinas.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Simple_Gliding_Wings" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+<article class="wing-card">
+<h3>Leather Gliding Wings</h3>
+<p><strong>Habilidade:</strong> Planar.</p>
+<p><strong>Obtenção:</strong> Recompensa da facção de Skadi.</p>
+<p><strong>Custo listado:</strong> 90 pontos de contribuição, 5 Couros de herptil e 5 Ossos.</p>
+<p><strong>Habilidade especial:</strong> Não indicada na ficha da Wiki.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Leather_Gliding_Wings" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+<article class="wing-card">
+<h3>Butterfly Gliding Wings</h3>
+<p><strong>Habilidade:</strong> Planar.</p>
+<p><strong>Obtenção:</strong> Recompensa da facção de Drustana.</p>
+<p><strong>Custo listado:</strong> 90 pontos de contribuição, 10 Asas de inseto e 12 Quitinas.</p>
+<p><strong>Habilidade especial:</strong> Não indicada na ficha da Wiki.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Butterfly_Gliding_Wings" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+<article class="wing-card">
+<h3>Sapphire Gliding Wings</h3>
+<p><strong>Habilidade:</strong> Planar e avanço para frente no ar.</p>
+<p><strong>Durabilidade:</strong> 2.000.</p>
+<p><strong>Obtenção:</strong> Desbloqueadas com Nok após entregar as Asas de Safira do Black Hornet.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Sapphire_Wings" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+<article class="wing-card">
+<h3>Icarus Gliding Wings</h3>
+<p><strong>Habilidade:</strong> Planar e impulso para ganhar altura.</p>
+<p><strong>Durabilidade listada:</strong> 400.</p>
+<p><strong>Obtenção:</strong> Receita desbloqueada com Malik, em troca de peças de xadrez.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Armor" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+<article class="wing-card">
+<h3>Tyrant's Wings</h3>
+<p><strong>Habilidade:</strong> Planar e impulso para ganhar altura.</p>
+<p><strong>Durabilidade:</strong> 1.750.</p>
+<p><strong>Obtenção:</strong> Receita liberada após derrotar Eadric.</p>
+<p><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Eadric" rel="noopener noreferrer" target="_blank">Consultar Wiki</a></p>
+</article>
+</div>
+<p class="note wing-note">
+          Os dados seguem as fichas e páginas da Wiki oficial da comunidade. Algumas páginas não informam todos os atributos ou habilidades especiais. A durabilidade de Icarus aparece como 400 na tabela consultada, então vale conferir esse valor dentro da versão atual do jogo.
+        </p>
+</section>
+<section class="panel tabpanel hidden" id="armor">
+<h2>Armaduras</h2>
+<p>Consulte cada conjunto, veja as peças separadamente e confira os atributos conhecidos no nível 0. Receitas e níveis de melhoria podem ser consultados na Wiki.</p>
+<div aria-label="Filtrar categorias de armaduras" class="armor-filters" role="group">
+<button class="active" data-armor-filter="all" type="button">Todas</button>
+<button data-armor-filter="basic" type="button">Conjuntos principais</button>
+<button data-armor-filter="crystal" type="button">Cristalizadas</button>
+<button data-armor-filter="wyrd" type="button">Wyrdweaver</button>
+<button data-armor-filter="faction" type="button">Facções</button>
+<button data-armor-filter="special" type="button">Especiais</button>
+</div>
+<div class="armor-category" data-armor-category="basic">
+<h3 class="armor-category-title">Conjuntos principais</h3>
+<div class="armor-grid">
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Traveler’s Armor</span><span class="armor-card-description">Conjunto inicial recebido ao criar o mundo.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção contra frio total: 9</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Traveler’s Torso · Torso</strong><div class="piece-detail-body"><ul><li>Proteção contra frio: +3</li><li>Durabilidade: 100</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Traveler’s Gauntlets · Braços</strong><div class="piece-detail-body"><ul><li>Proteção contra frio: +3</li><li>Durabilidade: 100</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Traveler’s Legs · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção contra frio: +3</li><li>Durabilidade: 100</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Traveler%27s_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Padded Armor</span><span class="armor-card-description">Roupas acolchoadas voltadas à proteção contra o frio.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 16</li><li>Proteção contra frio total: 27</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Padded Wrap · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +9</li><li>Durabilidade: 200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Padded Bracers · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 4</li><li>Proteção contra frio: +9</li><li>Durabilidade: 200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Padded Breeches · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 4</li><li>Proteção contra frio: +9</li><li>Durabilidade: 200</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Padded_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Light Armor</span><span class="armor-card-description">Conjunto leve que favorece a velocidade de movimento.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 20</li><li>Velocidade de movimento somada: 6%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Light Singlet · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Light Gauntlets · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Light Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 4</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 200</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Light_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Stone Armor</span><span class="armor-card-description">Armadura pesada de proteção básica.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 36</li><li>Proteção contra frio total: 12</li><li>Resistência a perfuração total: 12%</li><li>Velocidade de movimento somada: -8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Stone Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Stone Breast · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Stone Vambraces · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Stone Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Stone_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Backer Stone Armor</span><span class="armor-card-description">Variante de apoiador da Stone Armor.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 36</li><li>Proteção contra frio total: 12</li><li>Resistência a perfuração total: 12%</li><li>Velocidade de movimento somada: -8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Backer Stone Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Backer Stone Breast · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Backer Stone Vambraces · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Backer Stone Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 8</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 400</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Backer_Stone_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Primal Armor</span><span class="armor-card-description">Armadura de proteção equilibrada com boa resistência ao frio.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 52</li><li>Proteção contra frio total: 36</li><li>Resistência a impacto total: 12%</li><li>Velocidade de movimento somada: -8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Primal Cowl · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Primal Tunic · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 16</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Primal Wrappings · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Primal Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Primal_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Chitin Armor</span><span class="armor-card-description">Armadura pesada feita de quitina.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 52</li><li>Proteção contra frio total: 12</li><li>Resistência a corte total: 12%</li><li>Velocidade de movimento somada: -12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Chitin Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: -3%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Chitin Pauldron · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 16</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: -3%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Chitin Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: -3%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Chitin Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: -3%</li><li>Durabilidade: 550</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Chitin_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Silkweave Armor</span><span class="armor-card-description">Conjunto inspirado em aranhas, com foco em agilidade.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 84</li><li>Proteção contra frio total: 12</li><li>Resistência a perfuração total: 12%</li><li>Velocidade de movimento somada: 8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Silkweave Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Silkweave Torso · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Silkweave Arms · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Silkweave Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Silkweave_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Regal Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +20 nas peças menores e +24 no torso • Frio: +3 • Resistência a corte: +3% • Durabilidade: 700 • Inclui asas para planar</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 84</li><li>Proteção contra frio total: 12</li><li>Resistência a corte total: 12%</li><li>Velocidade de movimento somada: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Regal Mantle · Peça especial</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Regal Plate · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Regal Vambraces · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Regal Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +3</li><li>Resistência a corte: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">5. Simple Gliding Wings · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 1015</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Regal_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Formic Armor</span><span class="armor-card-description">Armadura resistente inspirada em formigas.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 100</li><li>Proteção contra frio total: 16</li><li>Resistência a impacto total: 12%</li><li>Velocidade de movimento somada: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Formic Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Formic Chestpiece · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Formic Vambraces · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Formic Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 800</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Formic_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Bone Armor</span><span class="armor-card-description">Armadura de osso com proteção elevada.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 116</li><li>Proteção contra frio total: 24</li><li>Resistência a perfuração total: 12%</li><li>Velocidade de movimento somada: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Bone Helm · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +6</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Bone Plating · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 32</li><li>Proteção contra frio: +6</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Bone Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +6</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Bone Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +6</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Bone_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Ironwing Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +28 nas peças menores e +32 no torso • Frio: +4 • Resistência a corte: +3% • Durabilidade: 1.000 • Inclui asas de planar</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 116</li><li>Proteção contra frio total: 0</li><li>Resistência a corte total: 0%</li><li>Velocidade de movimento somada: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Ironwing Helmet · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 2000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Ironwing Breastplate · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 2000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Ironwing Vambrace · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 2000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Ironwing Greaves · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 2000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">5. Sapphire Gliding Wings · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 2000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Ironwing_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Healer’s Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +20 nas peças menores e +24 no torso • Frio: +6 • Regeneração de vida: +0,16667/s • Veneno recebido: -3% • Durabilidade: 700</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 84</li><li>Proteção contra frio total: 24</li><li>Bônus de veneno total: -12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Healer’s Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +6</li><li>Resistência/acúmulo de veneno: -3%</li><li>Regeneração de vida: +0.16667/s</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Healer’s Chestplate · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +6</li><li>Resistência/acúmulo de veneno: -3%</li><li>Regeneração de vida: +0.16667/s</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Healer’s Guard · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +6</li><li>Resistência/acúmulo de veneno: -3%</li><li>Regeneração de vida: +0.16667/s</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Healer’s Dirndl · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Proteção contra frio: +6</li><li>Resistência/acúmulo de veneno: -3%</li><li>Regeneração de vida: +0.16667/s</li><li>Durabilidade: 700</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Healers_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Pyrite Armor</span><span class="armor-card-description">Armadura de pirita com boa proteção e resistência ao frio.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 116</li><li>Proteção contra frio total: 20</li><li>Resistência a perfuração total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Pyrite Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Pyrite Pauldron · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 32</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Pyrite Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Pyrite Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Pyrite_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Icarus Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +36 nas peças menores e +40 no torso • Frio: +6 • Resistência a impacto: +3% • Durabilidade das peças: 1.200 • Asas com impulso para ganhar altura</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 148</li><li>Proteção contra frio total: 24</li><li>Resistência a impacto total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Icarus Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Icarus Pauldron · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Icarus Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Icarus Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1200</li></ul></div></div><div class="piece-detail"><strong class="piece-name">5. Icarus Wings · Asas</strong><div class="piece-detail-body"><p>A ficha geral consultada não apresenta os atributos individuais desta peça. Consulte a página do conjunto na Wiki.</p></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Icarus_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Scorpiolaminate Armor</span><span class="armor-card-description">Armadura resistente feita com partes de escorpião e metal.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 164</li><li>Proteção contra frio total: 24</li><li>Resistência a impacto total: 12%</li><li>Velocidade de movimento somada: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Scorpiolaminate Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Scorpiolaminate Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 44</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Scorpiolaminate Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Scorpiolaminate Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1400</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Scorpiolaminate_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Serrated Armor</span><span class="armor-card-description">Armadura feita com quitina especial de mantídeos.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 100</li><li>Proteção contra frio total: 16</li><li>Resistência a perfuração total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Serrated Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 600</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Serrated Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +4</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 600</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Serrated Vambraces · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 600</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Serrated Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 600</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Serrated_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Rodent Armor</span><span class="armor-card-description">Armadura pesada feita com metal, couro grosso e pelo de rato.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 148</li><li>Proteção contra frio total: 75</li><li>Resistência a impacto total: 12%</li><li>Resistência a perfuração total: -12%</li><li>Bônus de veneno total: 100%</li><li>Velocidade de movimento somada: -16%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Rodent Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +15</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +25%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Rodent Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +25%</li><li>Velocidade de movimento: -6%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Rodent Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +25%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Rodent Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +25%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Rodent_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">White Rodent Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +36 nas peças menores e +40 no torso • Frio: +15 na cabeça e +20 nas demais peças • Resistência a impacto: +3% • Resistência a perfuração: -3% • Acúmulo de fogo: +100% • Acúmulo de veneno: +75% • Durabilidade: 1.500</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 148</li><li>Proteção contra frio total: 75</li><li>Resistência a impacto total: 12%</li><li>Resistência a perfuração total: -12%</li><li>Bônus de veneno total: 300%</li><li>Acúmulo de fogo total: 400%</li><li>Velocidade de movimento somada: -16%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. White Rodent Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +15</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. White Rodent Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -6%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. White Rodent Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. White Rodent Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/White_Rodent_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+</div>
+</div>
+<div class="armor-category" data-armor-category="crystal">
+<h3 class="armor-category-title">Armaduras cristalizadas</h3>
+<div class="armor-grid">
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Crystallized Pyrite Armor</span><span class="armor-card-description">Efeito adicional: Mantém os atributos da Pyrite Armor e adiciona acúmulo de veneno: +75% por peça.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 116</li><li>Proteção contra frio total: 20</li><li>Resistência a perfuração total: 12%</li><li>Bônus de veneno total: 300%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Crystallized Pyrite Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Crystallized Pyrite Pauldron · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 32</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Crystallized Pyrite Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Durabilidade: 1000</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Crystallized Pyrite Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Durabilidade: 1000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Crystallized_Pyrite_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Crystallized Rodent Armor</span><span class="armor-card-description">Variante cristalizada da Rodent Armor, ligada ao gelo.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 148</li><li>Proteção contra frio total: 36</li><li>Resistência a impacto total: 12%</li><li>Resistência a perfuração total: -12%</li><li>Acúmulo de gelo total: 360%</li><li>Velocidade de movimento somada: -14%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Crystallized Rodent Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Acúmulo de gelo: +90%</li><li>Velocidade de movimento: 0%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Crystallized Rodent Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Acúmulo de gelo: +90%</li><li>Velocidade de movimento: -6%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Crystallized Rodent Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Acúmulo de gelo: +90%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Crystallized Rodent Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +9</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Acúmulo de gelo: +90%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Crystallized_Rodent_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Crystallized White Rodent Armor</span><span class="armor-card-description">Variante cristalizada da White Rodent Armor.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 148</li><li>Proteção contra frio total: 75</li><li>Resistência a impacto total: 12%</li><li>Resistência a perfuração total: -12%</li><li>Bônus de veneno total: 300%</li><li>Acúmulo de fogo total: 400%</li><li>Velocidade de movimento somada: -16%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Crystallized White Rodent Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +15</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Crystallized White Rodent Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -6%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Crystallized White Rodent Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Crystallized White Rodent Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 36</li><li>Proteção contra frio: +20</li><li>Resistência a impacto: +3%</li><li>Resistência a perfuração: -3%</li><li>Resistência/acúmulo de veneno: +75%</li><li>Acúmulo de fogo: +100%</li><li>Velocidade de movimento: -4%</li><li>Durabilidade: 1500</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Crystallized_White_Rodent_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Crystallized Scorpiolaminate Armor</span><span class="armor-card-description">Variante da Scorpiolaminate Armor imbuída com cristais âmbar.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 164</li><li>Proteção contra frio total: 24</li><li>Resistência a impacto total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Crystallized Scorpiolaminate Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Crystallized Scorpiolaminate Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 44</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Crystallized Scorpiolaminate Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Crystallized Scorpiolaminate Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Crystallized_Scorpiolaminate_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Crystallized Ironwing Armor</span><span class="armor-card-description">Efeito adicional: A descrição da Wiki indica efeito de cura; a tabela geral apresenta os atributos-base da Ironwing.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 116</li><li>Proteção contra frio total: 0</li><li>Resistência a corte total: 0%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Crystallized Ironwing Helmet · Asas</strong><div class="piece-detail-body"><p>A ficha geral consultada não apresenta os atributos individuais desta peça. Consulte a página do conjunto na Wiki.</p></div></div><div class="piece-detail"><strong class="piece-name">2. Crystallized Ironwing Breastplate · Asas</strong><div class="piece-detail-body"><p>A ficha geral consultada não apresenta os atributos individuais desta peça. Consulte a página do conjunto na Wiki.</p></div></div><div class="piece-detail"><strong class="piece-name">3. Crystallized Ironwing Vambrace · Asas</strong><div class="piece-detail-body"><p>A ficha geral consultada não apresenta os atributos individuais desta peça. Consulte a página do conjunto na Wiki.</p></div></div><div class="piece-detail"><strong class="piece-name">4. Crystallized Ironwing Greaves · Asas</strong><div class="piece-detail-body"><p>A ficha geral consultada não apresenta os atributos individuais desta peça. Consulte a página do conjunto na Wiki.</p></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Crystallized_Ironwing_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+</div>
+</div>
+<div class="armor-category" data-armor-category="wyrd">
+<h3 class="armor-category-title">Armadura Wyrdweaver</h3>
+<div class="armor-grid">
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Wyrdweaver Armor</span><span class="armor-card-description">Efeito adicional: Proteção: +40 por peça • Frio: +6 • Resistência a impacto: +3% • Capuz: custo de Wyrd -15% • Peitoral: Wyrd máximo +50 • Braços e pernas: Wyrd máximo +25 cada • Durabilidade: 1.400</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 160</li><li>Proteção contra frio total: 24</li><li>Resistência a impacto total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Wyrd-corrupted Hood · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Wyrd-corrupted Robe · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Wyrd-corrupted Manniquettes · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Wyrd-corrupted Skirt · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Proteção contra frio: +6</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 1400</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Wyrdweaver_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+</div>
+</div>
+<div class="armor-category" data-armor-category="faction">
+<h3 class="armor-category-title">Armaduras de facção</h3>
+<div class="armor-grid">
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Faction Formic Armor</span><span class="armor-card-description">Versão de facção da Formic Armor, adquirida com Mirmek.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 100</li><li>Proteção contra frio total: 16</li><li>Resistência a impacto total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Formic Faction Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Formic Faction Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Formic Faction Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 800</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Formic Faction Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Proteção contra frio: +4</li><li>Resistência a impacto: +3%</li><li>Durabilidade: 800</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Faction_Formic_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Faction Regal Armor</span><span class="armor-card-description">Versão de facção da Regal Armor.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 84</li><li>Resistência a corte total: 12%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Regal Faction Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a corte: +3%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Regal Faction Chest · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Resistência a corte: +3%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Regal Faction Vambrace · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a corte: +3%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Regal Faction Greaves · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a corte: +3%</li><li>Durabilidade: 700</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Faction_Regal_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Faction Silkweave Suit</span><span class="armor-card-description">Versão de facção do conjunto Silkweave.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 84</li><li>Resistência a perfuração total: 12%</li><li>Velocidade de movimento somada: 8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Silkweave Faction Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Silkweave Faction Torso · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 24</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Silkweave Faction Arms · Braços</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Silkweave Faction Leggings · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 20</li><li>Resistência a perfuração: +3%</li><li>Velocidade de movimento: +2%</li><li>Durabilidade: 700</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Faction_Silkweave_Suit" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Faction Primal Armor</span><span class="armor-card-description">Versão de facção da Primal Armor.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 52</li><li>Resistência a impacto total: 12%</li><li>Velocidade de movimento somada: -8%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Primal Cowl (Faction) · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Primal Tunic (Faction) · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 16</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">3. Primal Wrappings (Faction) · Torso</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div><div class="piece-detail"><strong class="piece-name">4. Primal Leggings (Faction) · Pernas</strong><div class="piece-detail-body"><ul><li>Proteção: 12</li><li>Resistência a impacto: +3%</li><li>Velocidade de movimento: -2%</li><li>Durabilidade: 550</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Faction_Primal_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+</div>
+</div>
+<div class="armor-category" data-armor-category="special">
+<h3 class="armor-category-title">Armaduras especiais</h3>
+<div class="armor-grid">
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Tyrant Armor</span><span class="armor-card-description">Efeito adicional: Coroa: proteção +40 e durabilidade 1.750 • Asas: planar e impulso para ganhar altura, durabilidade 1.750</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 40 (peças sem valor não incluídas)</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Tyrant’s Crown · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 40</li><li>Durabilidade: 1750</li></ul></div></div><div class="piece-detail"><strong class="piece-name">2. Tyrant’s Wings · Asas</strong><div class="piece-detail-body"><ul><li>Durabilidade: 1750</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Tyrant_Armor" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Rufous Mask</span><span class="armor-card-description">Efeito adicional: Durabilidade: 1.750 • Habilidade: Ground Smash.</span></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Rufous Mask · Cabeça</strong><div class="piece-detail-body"><ul><li>Durabilidade: 1750</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Rufous_Mask" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Haunted Helmet</span><span class="armor-card-description">Capacete especial disponível em eventos sazonais Samhain.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 28</li><li>Proteção contra frio total: 5</li><li>Resistência a perfuração total: 3%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Haunted Helmet · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Haunted_Helmet" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+<details class="armor-card"><summary class="armor-card-summary"><span class="armor-card-title">Haunted Helmet (Angered)</span><span class="armor-card-description">Variante enfurecida do Haunted Helmet, também ligada ao evento Samhain.</span><div class="armor-totals"><strong>Resumo do conjunto no nível 0</strong><ul><li>Proteção total no nível 0: 28</li><li>Proteção contra frio total: 5</li><li>Resistência a perfuração total: 3%</li></ul></div></summary><div class="armor-card-body"><h5>Peças e atributos individuais</h5><div class="armor-piece-list"><div class="piece-detail"><strong class="piece-name">1. Haunted Helmet (Angered) · Cabeça</strong><div class="piece-detail-body"><ul><li>Proteção: 28</li><li>Proteção contra frio: +5</li><li>Resistência a perfuração: +3%</li><li>Durabilidade: 1000</li></ul></div></div></div><a href="https://smallandsurvivethewilds.wiki.gg/wiki/Haunted_Helmet_Angered" rel="noopener noreferrer" target="_blank">Consultar na Wiki</a></div></details>
+</div>
+</div>
+<p class="note">Atributos apresentados como valores individuais no nível 0, conforme a listagem consultada da Wiki. O resumo soma bônus aditivos das peças equipadas; durabilidade permanece individual e não é somada. Quando a página geral não fornece receita ou progressão por nível, consulte o link do conjunto para os detalhes disponíveis.</p>
+</section><section class="panel tabpanel hidden" id="weapons">
+<h2>Armas</h2>
+<p>Catálogo de armas, munições, ferramentas de coleta e itens arremessáveis conforme a listagem Tools &amp; Weapons da Wiki. Os valores são os publicados na ficha consultada e podem variar com melhorias ou atualizações.</p>
+<div aria-label="Filtrar armas" class="armor-filters weapon-filters" role="group">
+<button class="active" data-weapon-filter="all" type="button">Todas</button>
+<button data-weapon-filter="melee" type="button">Corpo a corpo</button>
+<button data-weapon-filter="ranged" type="button">À distância</button>
+<button data-weapon-filter="magic" type="button">Mágicas</button>
+<button data-weapon-filter="ammo" type="button">Munição</button>
+<button data-weapon-filter="special" type="button">Especiais</button>
+<button data-weapon-filter="tools" type="button">Ferramentas</button><button data-weapon-filter="explosive" type="button">Arremessáveis</button></div>
+<div class="weapon-grid" id="weaponList"></div>
+<p class="note">As ferramentas de coleta aparecem em uma categoria própria porque também podem atacar, mas causam menos dano que armas dedicadas. Itens utilitários que não são armas foram deixados de fora.</p>
+</section>
+<footer class="footer">
+<p>
           Ferramenta independente feita por fãs. Não é afiliada aos
           desenvolvedores de Smalland.
         </p>
-
-        <p class="creator">Criado por <strong>Raphael Gonçalves</strong></p>
-
-        <div class="footer-links">
-          <a
-            href="https://linktr.ee/letsplaynerdstv"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+<p class="creator">Criado por <strong>Raphael Gonçalves</strong></p>
+<div class="footer-links">
+<a href="https://linktr.ee/letsplaynerdstv" rel="noopener noreferrer" target="_blank">
             Linktree • Let’s Play Nerds TV
           </a>
-
-          <a
-            href="https://www.instagram.com/raphaelgoncalves.visual/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+<a href="https://www.instagram.com/raphaelgoncalves.visual/" rel="noopener noreferrer" target="_blank">
             Instagram • Criador Visual
           </a>
-
-          <a
-            href="https://www.youtube.com/@LetsPlayNerds"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+<a href="https://www.youtube.com/@LetsPlayNerds" rel="noopener noreferrer" target="_blank">
             YouTube • Let’s Play Nerds
           </a>
-        </div>
-      </footer>
-    </main>
-
-    <script>
+</div>
+</footer>
+</main>
+<script>
       (() => {
         const SITE_URL =
           "https://raphael-nexus.github.io/smalland-build-planner/";
@@ -604,6 +828,9 @@
           $("available").textContent = budget();
           $("spent").textContent = total();
           $("remaining").textContent = budget() - total();
+          $("intNow").textContent = state.values.intelligence;
+          $("to80").textContent = Math.max(0, 80 - state.values.intelligence);
+          $("to100").textContent = Math.max(0, 100 - state.values.intelligence);
 
           $("attributes").innerHTML = names
             .map(([key, label, description, bonus, type]) => {
@@ -928,6 +1155,22 @@
           }
         };
 
+
+        const weaponData = [["melee", "Wood Club", "Ataque primário contundente: 2–3 • Ataque secundário: 3–5 • Crítico: 5% • Stamina: 20/30 • Bloqueio: 5 • Durabilidade: 200", "7 Wood", "Workbench"], ["melee", "Wood Sword", "Ataque primário cortante: 3–4 • Ataque secundário: 5–9 • Crítico: 5% • Stamina: 20/30 • Bloqueio: 7 • Durabilidade: 200", "4 Fiber, 8 Wood", "Workbench"], ["ranged", "Simple Bow", "Dano perfurante: 12–14 • Crítico: 5% • Stamina: 20/s • Velocidade: 50 • Precisão baixa • Movimento: -40% • Durabilidade: 140", "8 Fiber, 10 Wood, 4 Resin", "Workbench"], ["melee", "Chitin Axe", "Dano cortante: 20–30 • Crítico: 5% • Stamina: 15 • Bloqueio: 7 • Durabilidade: 272", "3 Silk Thread, 4 Refined Wood, 10 Chitin", "Workbench"], ["melee", "Chitin Spear", "Dano perfurante: 20–28 • Crítico: 5% • Stamina: 25 • Bloqueio: 8 • Durabilidade: 250", "3 Silk Thread, 4 Refined Wood, 12 Chitin", "Workbench"], ["ranged", "Chitin Bow", "Dano perfurante: 26–32 • Crítico: 5% • Stamina: 30/s • Velocidade: 65 • Precisão média • Movimento: -60% • Durabilidade: 450", "8 Fiber, 3 Silk Thread, 4 Refined Wood, 10 Heavy Chitin", "Workbench"], ["melee", "Grasshopper Scythe", "Dano cortante: 10–14 • Crítico: 5% • Stamina: 20 • Bloqueio: 9 • Durabilidade: 180", "5 Fiber, 5 Resin, 1 Grasshopper Leg, 4 Refined Wood", "Workbench"], ["ranged", "Recurve Bow", "Dano perfurante: 23–28 • Crítico: 5% • Stamina: 30/s • Velocidade: 65 • Precisão média • Movimento: -60% • Durabilidade: 350", "8 Fiber, 3 Silk Thread, 6 Refined Wood", "Workbench"], ["melee", "Bone Mace", "Dano contundente: 6–8 • Crítico: 5% • Stamina: 20 • Bloqueio: 14 • Durabilidade: 550", "1 Bone, 5 Bark, 5 Herptile Leather, 3 Resin", "Workbench"], ["melee", "Poisoned Mace", "Dano contundente: 10–16 • perfurante: 10–16 • veneno: 12–14 • Crítico: 5% • Stamina: 30 • Bloqueio: 7 • Durabilidade: 280", "5 Poison Gland, 10 Insect Sting, 2 Bark, 2 Fiber String, 4 Refined Wood", "Workbench"], ["melee", "Stone Spear", "Dano perfurante: 10–14 • Crítico: 5% • Stamina: 30 • Bloqueio: 8 • Durabilidade: 250", "5 Fiber, 4 Resin, 4 Refined Wood, 8 Stone", "Stonecutter"], ["melee", "Stinger Lance", "Dano perfurante: 20–28 • veneno: 12–14 • Crítico: 5% • Stamina: 25 • Bloqueio: 8 • Durabilidade: 250", "3 Insect Sting, 4 Textile Patch, 2 Refined Wood, 2 Heavy Chitin", "Stonecutter"], ["melee", "Stone Hammer", "Dano contundente: 16–18 • Crítico: 5% • Stamina: 30 • Bloqueio: 8 • Durabilidade: 234", "5 Fiber, 5 Resin, 10 Stone, 4 Refined Wood", "Stonecutter"], ["melee", "Flint Spear", "Dano perfurante: 18–22 • Crítico: 5% • Stamina: 30 • Bloqueio: 8 • Durabilidade: 240", "5 Fiber, 4 Resin, 8 Flint, 4 Refined Wood", "Stonecutter"], ["melee", "Flint Sword", "Dano cortante: 16–22 • Crítico: 5% • Stamina: 20 • Bloqueio: 9 • Durabilidade: 240", "8 Resin, 10 Flint, 4 Refined Wood", "Stonecutter"], ["ranged", "Composite Bow", "Dano perfurante: 21–26 • Crítico: 5% • Stamina: 20/s • Velocidade: 75 • Precisão alta • Movimento: -40% • Durabilidade: 450", "8 Fiber, 2 Lizard Claw, 4 Iron Ingot, 3 Silk Thread, 1 Refined Wood, 10 Heavy Chitin", "Stonecutter"], ["ranged", "Blowgun", "Dano perfurante: 15–18 • Crítico: 5% • Stamina: 20/s • Velocidade: 55 • Precisão baixa • Movimento: -70% • Durabilidade: 300", "1 Bone, 5 Resin, 10 Bark, 4 Fiber", "Stonecutter"], ["melee", "Serrated Sabre", "Dano cortante: 12–16 • Crítico: 5% • Stamina: 20 • Bloqueio: 18 • Durabilidade: 3.000", "4 Serrated Chitin, 1 Herptile Leather, 1 Tibial Spine", "Stonecutter"], ["melee", "Lubber Mace", "Dano contundente: 24–33 • Crítico: 5% • Stamina: 20 • Bloqueio: 6 • Durabilidade: 160", "1 Lubber Femur, 7 Iron Ingot, 2 Textile Patch, 5 Resin, 1 Charcoal", "Forge"], ["melee", "Iron Hammer", "Dano contundente: 39–45 • Crítico: 5% • Stamina: 30 • Bloqueio: 9 • Durabilidade: 360", "5 Fiber, 5 Resin, 2 Fiber String, 8 Iron Ingot, 4 Refined Wood, 1 Charcoal", "Forge"], ["melee", "Iron Sword", "Dano cortante: 24–33 • Crítico: 5% • Stamina: 20 • Bloqueio: 7 • Durabilidade: 320", "5 Resin, 4 Textile Patch, 10 Iron Ingot, 4 Refined Wood, 1 Charcoal", "Forge"], ["melee", "Iron Axe", "Dano cortante: 24–36 • Crítico: 5% • Stamina: 20 • Bloqueio: 7 • Durabilidade: 320", "5 Resin, 4 Textile Patch, 8 Iron Ingot, 4 Refined Wood, 1 Charcoal", "Forge"], ["melee", "Iron Scythe", "Dano cortante: 21–35 • Crítico: 10% • Stamina: 20 • Bloqueio: 9 • Durabilidade: 320", "5 Resin, 12 Iron Ingot, 4 Refined Wood, 1 Charcoal", "Forge"], ["melee", "Morningstar", "Dano contundente: 21–28 • perfurante: 21–28 • Crítico: 5% • Stamina: 30 • Bloqueio: 8 • Durabilidade: 320", "5 Fiber, 5 Resin, 5 Iron Ingot, 2 Fiber String, 4 Refined Wood, 5 Lizard Claw, 1 Charcoal", "Forge"], ["melee", "Pyrite Greatsword", "Dano cortante: 28–39 • Crítico: 5% • Stamina: 20 • Bloqueio: 1 • Durabilidade: 500", "5 Pyrite, 2 Textile Patch, 10 Iron Ingot, 2 Refined Wood", "Forge"], ["melee", "Aetherin Hammer", "Dano contundente: 32–37 • Crítico: 5% • Stamina: 30 • Bloqueio: 24 • Durabilidade: 1.200", "5 Pyrite, 2 Iron Ingot, 2 Reishi Leather, 2 Refined Wood, 3 Heavy Chitin", "Forge"], ["melee", "Aetherin Greataxe", "Dano cortante: 20–27 • Crítico: 5% • Stamina: 30 • Bloqueio: 24 • Durabilidade: 1.200", "5 Pyrite, 5 Iron Ingot, 2 Reishi Leather, 2 Refined Wood, 2 Feather", "Forge"], ["ranged", "Hand Cannon", "Dano perfurante: 225–556 • Crítico: 5% • Stamina: 10 • Durabilidade: 1.400 • Usa Iron Ammo", "2 Flint, 10 Pyrite, 10 Iron Ingot, 5 Reishi Leather, 10 Ironwood", "Forge"], ["melee", "Telson Hammer", "Dano contundente: 24–33 • Crítico: 5% • Stamina: 30 • Bloqueio: 24 • Durabilidade: 1.400", "1 Scorpion Telson, 5 Pyrite, 2 Reishi Leather, 5 Ironwood", "Forge"], ["melee", "Viper Sabre", "Dano cortante: 24–33 • Crítico: 5% • Stamina: 30 • Bloqueio: 12 • Durabilidade: 1.400", "1 Snake Fang, 5 Pyrite, 2 Reishi Leather, 4 Ironwood", "Forge"], ["melee", "Rodent Spear", "Dano perfurante: 20–27 • Crítico: 5% • Stamina: 25 • Bloqueio: 18 • Durabilidade: 1.400", "8 Mouse Hide, 4 Bones, 2 Refined Wood, 3 Iron Ingot", "Forge"], ["magic", "Gnarled Wooden Staff (Blue)", "Permite lançar Frost Shard, Fire Shard, Poison Shard, Heal, Shelter (Self), Nourish (Self) e Homecoming • Durabilidade: 300", "Receita na Wyrdweaver Table", "Wyrdweaver Table"], ["magic", "Wyrdweaver Staff", "Permite lançar Frost Shard, Fire Shard, Poison Shard, Greater Heal, Poison Aura, Shockwave, Meteor Storm, Wyrd Greathammer e Wyrd Greatsword • Durabilidade: 500", "Desbloqueio: obter Wyrdweaver Eye", "Wyrdweaver Table"], ["special", "Queen’s Grace", "Dano cortante: 24–33 • Crítico: 5% • Stamina: 30 • Bloqueio: 20 • Durabilidade: 1.400", "Concedida pelo Elder", "Especial"], ["special", "Mandibular Greataxe", "Dano cortante: 20–27 • Crítico: 5% • Stamina: 20 • Bloqueio: 24 • Durabilidade: 1.200", "Comprada de Mirmek com pontos de contribuição", "Especial"], ["special", "Spider Faction Scythe", "Dano cortante: 3–6 • Crítico: 5% • Stamina: 20 • Bloqueio: 7 • Durabilidade: 400", "Comprada de Lisandra com pontos de contribuição", "Especial"], ["special", "Yuletide Hammer", "Dano contundente: 39–45 • Crítico: 5% • Stamina: 30 • Bloqueio: 9 • Durabilidade: 360", "Interagir com Santa", "Especial"], ["special", "Yuletide Iron Sword", "Dano cortante: 24–33 • Crítico: 5% • Stamina: 20 • Bloqueio: 7 • Durabilidade: 320", "Interagir com Santa", "Especial"], ["special", "Yuletide Recurve Bow", "Dano perfurante: 23–28 • Crítico: 5% • Stamina: 30/s • Velocidade: 65 • Precisão média • Movimento: -60% • Durabilidade: 350", "Interagir com Santa", "Especial"], ["special", "Yuletide Wood Sword", "Dano cortante: 8–11 • Crítico: 5% • Stamina: 20 • Bloqueio: 7 • Durabilidade: 200", "Interagir com Santa", "Especial"], ["ammo", "Wood Arrow", "Dano perfurante adicional: +0 • Crítico: 5%", "3 Wood, 2 Fiber", "Workbench"], ["ammo", "Fire Arrow", "Dano de fogo adicional: +2 • Crítico: 5%", "2 Wood, 2 Resin, 2 Stone, 4 Insect Fur", "Workbench"], ["ammo", "Poison Arrow", "Dano de veneno adicional: +3 • Crítico: 5%", "2 Wood, 1 Poison Gland, 2 Insect Sting, 2 Insect Fur", "Workbench"], ["ammo", "Poisoned Dart", "Dano de veneno adicional: +4 • Crítico: 5%", "2 Bark, 1 Poison Gland, 2 Resin, 2 Insect Fur", "Workbench"], ["ammo", "Urticating Dart", "Dano de veneno adicional: +6 • Crítico: 5%", "4 Urticating Hair, 2 Resin, 2 Ironwood, 2 Refined Saltpeter", "Workbench"], ["ammo", "Flint Arrow", "Munição para arcos; consulte a ficha para os atributos completos", "2 Wood, 2 Flint, 2 Insect Fur", "Stonecutter"], ["ammo", "Long Arrow", "Dano perfurante adicional: +4 • Velocidade: +10", "2 Insect Fur, 1 Iron Ingot, 2 Refined Wood, 1 Charcoal", "Forge"], ["ammo", "Icarus Arrow", "Dano perfurante: 7 • Crítico: 5%", "5 Refined Wood, 5 Pyrite, 1 Feather", "Forge"], ["tools", "Wood Hatchet", "Dano de coleta: 20 • Dano cortante: 4–5 • Crítico: 3% • Stamina: 8 • Bloqueio: 2 • Durabilidade: 250", "3 Fiber, 4 Wood", "Workbench"], ["tools", "Crude Hatchet", "Dano de coleta: 35 • Dano cortante: 5–7 • Crítico: 3% • Stamina: 8 • Bloqueio: 2 • Durabilidade: 400", "8 Resin, 4 Chitin, 8 Wood", "Workbench"], ["tools", "Mandibular Pickaxe", "Dano de coleta: 30 • Dano perfurante: 6–9 • Crítico: 3% • Stamina: 8 • Bloqueio: 3 • Durabilidade: 350", "1 Bull Ant Mandible, 5 Resin, 5 Wood, 5 Fiber", "Workbench"], ["tools", "Spike Pickaxe", "Dano de coleta: 50 • Dano perfurante: 8–11 • Crítico: 3% • Stamina: 8 • Bloqueio: 4 • Durabilidade: 450", "1 Fiber, 5 Resin, 5 Iron Shard, 5 Refined Wood", "Workbench"], ["tools", "Flint Hatchet", "Dano de coleta: 60 • Dano cortante: 6–9 • Crítico: 3% • Stamina: 8 • Bloqueio: 2 • Durabilidade: 500", "10 Resin, 6 Flint, 5 Refined Wood", "Stonecutter"], ["tools", "Flint Pickaxe", "Dano de coleta: 50 • Dano perfurante: 8–11 • Crítico: 3% • Stamina: 8 • Bloqueio: 3 • Durabilidade: 400", "5 Fiber, 5 Resin, 10 Flint, 5 Refined Wood", "Stonecutter"], ["tools", "Flint Shears", "Dano de coleta: 40 • Dano cortante: 6–8 • perfurante: 3–5 • Crítico: 5% • Stamina: 8 • Bloqueio: 1 • Durabilidade: 250", "5 Fiber, 5 Resin, 8 Flint, 5 Refined Wood", "Stonecutter"], ["tools", "Pyrite Pickaxe", "Dano de coleta: 100 • Dano cortante: 8–13 • Crítico: 3% • Stamina: 8 • Bloqueio: 2 • Durabilidade: 1.200", "3 Iron Ingot, 5 Ironwood, 10 Pyrite, 2 Reishi Leather", "Forge"], ["tools", "Pyrite Hatchet", "Dano de coleta: 100 • Dano perfurante: 8–13 • Crítico: 3% • Stamina: 8 • Bloqueio: 2 • Durabilidade: 550", "5 Iron Ingot, 5 Refined Wood, 5 Pyrite", "Forge"], ["tools", "Iron Pickaxe", "Dano de coleta: 80 • Dano perfurante: 8–11 • Crítico: 3% • Stamina: 8 • Bloqueio: 4 • Durabilidade: 450", "5 Fiber, 5 Resin, 5 Iron Ingot, 5 Refined Wood, 1 Charcoal", "Forge"], ["ammo", "Iron Ammo", "Munição usada pela Hand Cannon.", "5 Iron Ingot, 10 Firesand", "Apothecary Table"], ["explosive", "Firesand Bomb", "Explosivo arremessável que detona no impacto.", "2 Scorpion Chitin, 2 Pyrite, 5 Firesand", "Apothecary Table"], ["explosive", "Stink Bomb", "Frasco que libera uma nuvem de gás perigoso ao quebrar.", "1 Stink Gland, 2 Resin, 2 Bark, 1 Heavy Chitin", "Apothecary Table"]];
+        const weaponLabels = {"melee": "Corpo a corpo", "ranged": "À distância", "magic": "Mágicas", "ammo": "Munição", "special": "Especiais", "tools": "Ferramentas", "explosive": "Arremessáveis"};
+        function renderWeapons(filter = "all") {
+          const list = $("weaponList");
+          if (!list) return;
+          list.innerHTML = weaponData.filter(item => filter === "all" || item[0] === filter).map(item => `
+            <article class="weapon-card">
+              <span class="weapon-kind">${weaponLabels[item[0]]}</span>
+              <h3>${safe(item[1])}</h3>
+              <p>${safe(item[2])}</p>
+              <ul><li><strong>Materiais:</strong> ${safe(item[3])}</li><li><strong>Estação:</strong> ${safe(item[4])}</li></ul>
+              <a href="https://smallandsurvivethewilds.wiki.gg/wiki/Tools_%26_Weapons" target="_blank" rel="noopener noreferrer">Consultar na Wiki</a>
+            </article>`).join("");
+        }
+
         // Alternância entre as abas.
         document.querySelectorAll("[data-tab]").forEach((button) => {
           button.addEventListener("click", () => {
@@ -942,6 +1185,30 @@
             if (button.dataset.tab === "saved") {
               renderSaved();
             }
+          });
+        });
+
+        // Filtros das categorias de armaduras.
+        document.querySelectorAll("[data-armor-filter]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const selected = button.dataset.armorFilter;
+
+            document.querySelectorAll("[data-armor-filter]").forEach((filter) => {
+              filter.classList.toggle("active", filter === button);
+            });
+
+            document.querySelectorAll("[data-armor-category]").forEach((category) => {
+              category.hidden = selected !== "all" && category.dataset.armorCategory !== selected;
+            });
+          });
+        });
+
+
+        document.querySelectorAll("[data-weapon-filter]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const selected = button.dataset.weaponFilter;
+            document.querySelectorAll("[data-weapon-filter]").forEach((filter) => filter.classList.toggle("active", filter === button));
+            renderWeapons(selected);
           });
         });
 
@@ -966,7 +1233,8 @@
         // Inicialização da calculadora.
         render();
         renderSaved();
+        renderWeapons();
       })();
     </script>
-  </body>
+</body>
 </html>
